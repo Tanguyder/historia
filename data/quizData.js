@@ -2239,5 +2239,1685 @@ const quizData=[
 "r": 2,
 "exp": "Longue d'environ 3 500 km, elle coule entièrement en Russie et se jette dans la mer Caspienne. Le Danube arrive en deuxième position.",
 "lien": ""
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Que mesure le PIB (produit intérieur brut) ?",
+"choix": [
+"La valeur des biens et services produits sur un territoire pendant une période",
+"Le patrimoine total accumulé par les habitants d'un pays",
+"Le total des exportations d'un pays",
+"Les recettes fiscales encaissées par l'État"
+],
+"r": 0,
+"exp": "En France, c'est l'Insee (Institut national de la statistique et des études économiques) qui le calcule. On peut le mesurer par la production, par la demande ou par les revenus : les trois approches doivent aboutir au même résultat.",
+"lien": "Le PIB et la croissance"
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Comment appelle-t-on une baisse générale et durable du niveau des prix ?",
+"choix": [
+"La désinflation",
+"La déflation",
+"La stagflation",
+"La récession"
+],
+"r": 1,
+"exp": "La désinflation n'est qu'un ralentissement de la hausse des prix, qui continuent de monter. La stagflation combine stagnation de l'activité et forte inflation, comme après les chocs pétroliers des années 1970.",
+"lien": "L'inflation et le pouvoir d'achat"
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Quel est le taux normal de la TVA (taxe sur la valeur ajoutée) en France ?",
+"choix": [
+"5,5 %",
+"19,6 %",
+"20 %",
+"25 %"
+],
+"r": 2,
+"exp": "La TVA (taxe sur la valeur ajoutée) est payée par les consommateurs finaux, via les prix. C'est le premier impôt français par son rendement, devant la CSG (contribution sociale généralisée).",
+"lien": "Les impôts et prélèvements obligatoires"
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Quelle institution fixe les taux directeurs de la zone euro ?",
+"choix": [
+"La Banque de France",
+"La Commission européenne",
+"Le FMI (Fonds monétaire international)",
+"La BCE (Banque centrale européenne)"
+],
+"r": 3,
+"exp": "Installée à Francfort et créée le 1er juin 1998, la BCE vise une inflation de 2 % à moyen terme. Elle est indépendante : aucun gouvernement ne peut lui donner d'instructions.",
+"lien": "La BCE et les taux directeurs"
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Combien de sociétés composent l'indice CAC 40 (Cotation assistée en continu) ?",
+"choix": [
+"40",
+"30",
+"50",
+"100"
+],
+"r": 0,
+"exp": "L'indice a été lancé le 31 décembre 1987 avec une base de 1 000 points. Sa composition est revue chaque trimestre par un conseil scientifique indépendant.",
+"lien": "Les grands groupes et le CAC 40"
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Comment appelle-t-on la part des bénéfices d'une entreprise versée à ses actionnaires ?",
+"choix": [
+"Le coupon",
+"Le dividende",
+"La plus-value",
+"L'intérêt"
+],
+"r": 1,
+"exp": "Le coupon est l'intérêt versé au détenteur d'une obligation, qui est un titre de dette. L'actionnaire, lui, est copropriétaire de l'entreprise et vote en assemblée générale.",
+"lien": "La Bourse et les marchés financiers"
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Qui est l'auteur de La Richesse des nations (1776) ?",
+"choix": [
+"David Ricardo",
+"Karl Marx",
+"Adam Smith",
+"John Maynard Keynes"
+],
+"r": 2,
+"exp": "Ce philosophe écossais y illustre la division du travail par l'exemple de la manufacture d'épingles et développe l'idée de « main invisible » du marché.",
+"lien": "Les grands économistes"
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Depuis quelle année les pièces et billets en euros circulent-ils ?",
+"choix": [
+"1999",
+"1992",
+"1995",
+"2002"
+],
+"r": 3,
+"exp": "L'euro a été lancé le 1er janvier 1999 pour les marchés financiers, les pièces et billets n'arrivant qu'en 2002. La monnaie unique avait été prévue par le traité de Maastricht de 1992.",
+"lien": "L'Union européenne et la zone euro"
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Au sens du BIT (Bureau international du travail), comment classe-t-on un étudiant sans emploi qui ne cherche pas de travail ?",
+"choix": [
+"Inactif",
+"Chômeur",
+"Demandeur d'emploi de catégorie A",
+"Actif occupé"
+],
+"r": 0,
+"exp": "Pour être chômeur au sens du BIT, il faut être sans emploi, disponible pour travailler et rechercher activement un emploi. Les étudiants et retraités qui ne cherchent pas de travail sont inactifs.",
+"lien": "Le chômage"
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Sur quel principe repose principalement le système de retraite français ?",
+"choix": [
+"La capitalisation",
+"La répartition",
+"L'épargne individuelle obligatoire",
+"Le financement exclusif par l'impôt"
+],
+"r": 1,
+"exp": "Les cotisations des actifs d'aujourd'hui financent immédiatement les pensions des retraités d'aujourd'hui. Le pilier du système, la Sécurité sociale, a été créé par les ordonnances d'octobre 1945.",
+"lien": "La protection sociale et son financement"
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Dans quelle ville siège l'OMC (Organisation mondiale du commerce) ?",
+"choix": [
+"New York",
+"Bruxelles",
+"Genève",
+"Washington"
+],
+"r": 2,
+"exp": "L'OMC a succédé en 1995 au GATT (Accord général sur les tarifs douaniers et le commerce), signé en 1947. Son principe clé est la clause de la nation la plus favorisée.",
+"lien": "La mondialisation et le commerce international"
+},
+{
+"theme": "economie",
+"niveau": 1,
+"q": "Combien d'États membres compte l'Union européenne depuis la sortie du Royaume-Uni en 2020 ?",
+"choix": [
+"28",
+"25",
+"21",
+"27"
+],
+"r": 3,
+"exp": "L'UE (Union européenne) est née de la CECA (Communauté européenne du charbon et de l'acier) en 1951 puis du traité de Rome en 1957, à six pays. Le chiffre 21 correspond aux pays de la zone euro depuis l'entrée de la Bulgarie en 2026.",
+"lien": "L'Union européenne et la zone euro"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "En quelle année le livret A a-t-il été créé ?",
+"choix": [
+"1818",
+"1945",
+"1905",
+"1968"
+],
+"r": 0,
+"exp": "Son taux et son plafond sont fixés par l'État et ses intérêts sont exonérés d'impôt. Une grande partie des fonds est centralisée à la Caisse des dépôts, qui les prête au logement social.",
+"lien": "L'épargne des Français"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "En quelle année le SMIC (salaire minimum interprofessionnel de croissance) a-t-il succédé au SMIG (salaire minimum interprofessionnel garanti) ?",
+"choix": [
+"1950",
+"1970",
+"1968",
+"1982"
+],
+"r": 1,
+"exp": "Le SMIG datait de 1950. Le SMIC est revalorisé chaque 1er janvier, et automatiquement en cours d'année si l'inflation dépasse 2 % depuis la dernière revalorisation.",
+"lien": "Salaires, SMIC et inégalités"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "Quelle théorie David Ricardo formule-t-il en 1817 ?",
+"choix": [
+"La main invisible",
+"La destruction créatrice",
+"Les avantages comparatifs",
+"La loi des débouchés"
+],
+"r": 2,
+"exp": "Selon Ricardo, deux pays ont intérêt à se spécialiser là où ils sont relativement les plus efficaces, puis à échanger, même si l'un est plus productif en tout. C'est l'argument fondateur du libre-échange.",
+"lien": "La mondialisation et le commerce international"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "Selon la classification de l'Insee (Institut national de la statistique et des études économiques), combien de salariés emploie une ETI (entreprise de taille intermédiaire) ?",
+"choix": [
+"De 10 à 249",
+"De 50 à 499",
+"Au moins 5 000",
+"De 250 à 4 999"
+],
+"r": 3,
+"exp": "Ces catégories (microentreprises, PME (petites et moyennes entreprises), ETI, grandes entreprises) ont été définies après la loi de modernisation de l'économie de 2008. Les seuils de chiffre d'affaires et de bilan comptent aussi.",
+"lien": "Les entreprises françaises : TPE, PME, ETI, grandes entreprises"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "Selon une convention répandue, qu'appelle-t-on une « récession technique » ?",
+"choix": [
+"Deux trimestres consécutifs de baisse du PIB",
+"Une année entière de croissance nulle",
+"Un seul trimestre de baisse du PIB",
+"Une hausse du chômage de plus d'un point"
+],
+"r": 0,
+"exp": "Le PIB (produit intérieur brut) n'est qu'un critère parmi d'autres : les spécialistes regardent aussi l'emploi, la production industrielle et la consommation avant de parler de récession.",
+"lien": "Cycles, récessions et crises"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "Quel indice des prix la BCE (Banque centrale européenne) suit-elle pour comparer l'inflation des pays européens ?",
+"choix": [
+"L'IPC (indice des prix à la consommation) national",
+"L'IPCH (indice des prix à la consommation harmonisé)",
+"L'inflation sous-jacente",
+"L'indice du coût de la construction"
+],
+"r": 1,
+"exp": "L'IPCH est calculé selon des règles communes à tous les pays. En France, l'Insee publie aussi chaque mois l'IPC, à partir d'environ 200 000 relevés de prix.",
+"lien": "L'inflation et le pouvoir d'achat"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "Comment s'appellent les obligations à moyen et long terme émises par l'État français ?",
+"choix": [
+"Les SICAV (sociétés d'investissement à capital variable)",
+"Les PEA (plans d'épargne en actions)",
+"Les OAT (obligations assimilables du Trésor)",
+"Les SCPI (sociétés civiles de placement immobilier)"
+],
+"r": 2,
+"exp": "Elles sont émises par l'AFT (Agence France Trésor). Le taux de l'OAT à 10 ans est le baromètre du coût d'emprunt de la France ; son écart avec le taux allemand s'appelle le spread.",
+"lien": "La Bourse et les marchés financiers"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "Quel concept est au cœur de la Théorie générale de Keynes (1936) ?",
+"choix": [
+"La main invisible",
+"La plus-value",
+"Les anticipations rationnelles",
+"La demande effective"
+],
+"r": 3,
+"exp": "Keynes montre qu'une économie peut rester durablement en sous-emploi faute de demande, et que l'État doit alors la soutenir. Il a participé à la conférence de Bretton Woods en 1944.",
+"lien": "Les grands économistes"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "Quel économiste a popularisé l'idée de « destruction créatrice » ?",
+"choix": [
+"Joseph Schumpeter",
+"Friedrich Hayek",
+"Léon Walras",
+"Milton Friedman"
+],
+"r": 0,
+"exp": "Pour cet économiste autrichien (1883-1950), les innovations font disparaître des activités anciennes tout en créant de nouvelles richesses. Il a aussi théorisé les « grappes d'innovations » qui expliqueraient les cycles.",
+"lien": "Les grands économistes"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "Depuis quelle année l'Union européenne forme-t-elle un marché unique fondé sur quatre libertés de circulation ?",
+"choix": [
+"1957",
+"1993",
+"1968",
+"2002"
+],
+"r": 1,
+"exp": "Les quatre libertés concernent les biens, les services, les capitaux et les personnes. L'union douanière, qui supprimait les droits de douane entre pays membres, datait déjà de 1968.",
+"lien": "L'Union européenne et la zone euro"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "Qui crée la plus grande partie de la monnaie en circulation ?",
+"choix": [
+"La banque centrale, en imprimant des billets",
+"Le Trésor public, en émettant des pièces",
+"Les banques commerciales, en accordant des crédits",
+"Les ménages, en déposant leur épargne"
+],
+"r": 2,
+"exp": "C'est le principe « les crédits font les dépôts » : en prêtant, la banque inscrit une somme qui n'existait pas avant. Quand le crédit est remboursé, cette monnaie est détruite.",
+"lien": "Qu'est-ce que la monnaie ?"
+},
+{
+"theme": "economie",
+"niveau": 2,
+"q": "Quel est le taux normal de l'IS (impôt sur les sociétés) en France ?",
+"choix": [
+"33,3 %",
+"20 %",
+"15 %",
+"25 %"
+],
+"r": 3,
+"exp": "L'IS frappe les bénéfices des entreprises. Le taux de 33,3 % était l'ancien taux normal, progressivement abaissé à 25 %.",
+"lien": "Les impôts et prélèvements obligatoires"
+},
+{
+"theme": "economie",
+"niveau": 3,
+"q": "Quel cycle économique long, d'environ 50 ans, porte le nom d'un économiste russe ?",
+"choix": [
+"Le cycle Kondratiev",
+"Le cycle Juglar",
+"Le cycle Kitchin",
+"Le cycle Minsky"
+],
+"r": 0,
+"exp": "Les économistes distinguent aussi des cycles courts (Kitchin, environ 40 mois) et moyens (Juglar, 8 à 10 ans). L'existence des cycles longs reste très discutée.",
+"lien": "Cycles, récessions et crises"
+},
+{
+"theme": "economie",
+"niveau": 3,
+"q": "Comment appelle-t-on le phénomène par lequel une récolte abondante peut faire baisser le revenu des agriculteurs ?",
+"choix": [
+"La loi de Say",
+"Le paradoxe de King",
+"L'effet Veblen",
+"Le paradoxe de l'épargne"
+],
+"r": 1,
+"exp": "Une récolte record fait chuter les cours, car la demande de produits agricoles réagit peu au prix. Ce paradoxe a été observé dès le XVIIe siècle.",
+"lien": "Offre, demande et prix"
+},
+{
+"theme": "economie",
+"niveau": 3,
+"q": "Dans quelle région apparaissent les premières pièces de monnaie, vers le VIIe siècle avant notre ère ?",
+"choix": [
+"En Égypte",
+"En Phénicie",
+"En Lydie",
+"En Crète"
+],
+"r": 2,
+"exp": "Les pièces ont succédé aux monnaies marchandises comme le sel ou les coquillages. Depuis la fin de la convertibilité du dollar en or en 1971, aucune grande monnaie n'est plus garantie par un métal.",
+"lien": "Qu'est-ce que la monnaie ?"
+},
+{
+"theme": "economie",
+"niveau": 3,
+"q": "Qui est l'auteur de La Route de la servitude (1944), réquisitoire contre la planification ?",
+"choix": [
+"Milton Friedman",
+"Ludwig von Mises",
+"Joseph Schumpeter",
+"Friedrich Hayek"
+],
+"r": 3,
+"exp": "Figure de l'école autrichienne et prix Nobel 1974, Hayek voit dans les prix un système d'information qu'aucun planificateur ne peut remplacer. Il fut le grand adversaire de Keynes.",
+"lien": "Les grands économistes"
+},
+{
+"theme": "economie",
+"niveau": 3,
+"q": "Quel est le poids maximal d'une société dans l'indice CAC 40 (Cotation assistée en continu) ?",
+"choix": [
+"15 %",
+"10 %",
+"20 %",
+"25 %"
+],
+"r": 0,
+"exp": "Les critères d'entrée sont surtout la capitalisation boursière flottante et le volume d'échanges. Le CAC 40 est un indice « de prix » : les dividendes n'y sont pas réinvestis, contrairement au CAC 40 GR.",
+"lien": "Les grands groupes et le CAC 40"
+},
+{
+"theme": "economie",
+"niveau": 3,
+"q": "Quel économiste a formulé la « loi des débouchés », selon laquelle l'offre crée sa propre demande ?",
+"choix": [
+"Adam Smith",
+"Jean-Baptiste Say",
+"Léon Walras",
+"Alfred Marshall"
+],
+"r": 1,
+"exp": "Selon cette loi, une surproduction générale et durable serait impossible. Keynes la contestera en montrant qu'une demande insuffisante peut provoquer un chômage durable.",
+"lien": "Les grands courants de la pensée économique"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "Combien de députés siègent à l'Assemblée nationale ?",
+"choix": [
+"577",
+"348",
+"600",
+"525"
+],
+"r": 0,
+"exp": "Les députés sont élus pour cinq ans, sauf dissolution, au scrutin uninominal majoritaire à deux tours. L'Assemblée siège au palais Bourbon.",
+"lien": "L'Assemblée nationale"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "Où siège le Sénat ?",
+"choix": [
+"Au palais Bourbon",
+"Au palais du Luxembourg",
+"Au Palais-Royal",
+"À l'hôtel de Lassay"
+],
+"r": 1,
+"exp": "Les 348 sénateurs sont élus au suffrage indirect par environ 162 000 grands électeurs, surtout des délégués des conseils municipaux. Le Sénat ne peut pas être dissous.",
+"lien": "Le Sénat"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "Quelle est la durée du mandat du président de la République ?",
+"choix": [
+"7 ans",
+"4 ans",
+"5 ans",
+"6 ans"
+],
+"r": 2,
+"exp": "Le septennat a été remplacé par le quinquennat lors de la révision de 2000, appliquée à partir de 2002. Depuis 2008, nul ne peut exercer plus de deux mandats consécutifs.",
+"lien": "Le président de la République"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "Qui a composé La Marseillaise ?",
+"choix": [
+"Hector Berlioz",
+"Étienne Méhul",
+"François-Joseph Gossec",
+"Claude Joseph Rouget de Lisle"
+],
+"r": 3,
+"exp": "Elle a été composée à Strasbourg en avril 1792 sous le titre de « Chant de guerre pour l'armée du Rhin ». Elle doit son nom aux volontaires marseillais qui la chantèrent en entrant à Paris.",
+"lien": "Les symboles de la République"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "En quelle année a été promulguée la loi de séparation des Églises et de l'État ?",
+"choix": [
+"1905",
+"1789",
+"1881",
+"1958"
+],
+"r": 0,
+"exp": "Portée notamment par Aristide Briand, elle a mis fin au régime du Concordat de 1801. Son article 2 dispose : « La République ne reconnaît, ne salarie ni ne subventionne aucun culte. »",
+"lien": "La laïcité"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "À quelle date la Constitution de la Ve République a-t-elle été promulguée ?",
+"choix": [
+"Le 28 septembre 1958",
+"Le 4 octobre 1958",
+"Le 13 mai 1958",
+"Le 8 janvier 1959"
+],
+"r": 1,
+"exp": "Le 28 septembre 1958 est la date du référendum qui l'a approuvée, avec environ 79 % de « oui » en métropole. La promulgation du 4 octobre marque la naissance de la Ve République.",
+"lien": "La Constitution de 1958 en bref"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "Comment s'appelle la résidence du Premier ministre ?",
+"choix": [
+"Le palais de l'Élysée",
+"L'hôtel de Brienne",
+"L'hôtel de Matignon",
+"Le Quai d'Orsay"
+],
+"r": 2,
+"exp": "Situé rue de Varenne, dans le 7e arrondissement de Paris, l'hôtel de Matignon accueille le chef du Gouvernement depuis 1935. L'hôtel de Brienne abrite le ministère des Armées, le Quai d'Orsay celui des Affaires étrangères.",
+"lien": "L'Élysée, Matignon et les ministères"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "Quel jour de la semaine se réunit habituellement le Conseil des ministres ?",
+"choix": [
+"Le lundi",
+"Le mardi",
+"Le jeudi",
+"Le mercredi"
+],
+"r": 3,
+"exp": "Il se tient au palais de l'Élysée, dans le salon Murat, sous la présidence du chef de l'État. Il est préparé par le SGG (Secrétariat général du Gouvernement).",
+"lien": "L'Élysée, Matignon et les ministères"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "À partir de quel âge peut-on voter en France ?",
+"choix": [
+"18 ans",
+"16 ans",
+"21 ans",
+"20 ans"
+],
+"r": 0,
+"exp": "La majorité électorale a été abaissée de 21 à 18 ans en 1974. Les jeunes recensés à 16 ans sont inscrits automatiquement sur les listes électorales à leur majorité.",
+"lien": "Le droit de vote et les élections"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "En quelle année les femmes ont-elles obtenu le droit de vote en France ?",
+"choix": [
+"1918",
+"1944",
+"1936",
+"1958"
+],
+"r": 1,
+"exp": "Le droit de vote des femmes a été accordé par l'ordonnance du 21 avril 1944 ; elles ont voté pour la première fois en 1945. Le suffrage universel masculin datait de 1848.",
+"lien": "Le droit de vote et les élections"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "Combien la France compte-t-elle de départements ?",
+"choix": [
+"96",
+"103",
+"101",
+"95"
+],
+"r": 2,
+"exp": "Ils sont administrés par un conseil départemental élu pour six ans. La France compte aussi 18 régions, dont 13 en métropole.",
+"lien": "Les collectivités territoriales"
+},
+{
+"theme": "etat",
+"niveau": 1,
+"q": "Qui assure l'intérim en cas de vacance de la présidence de la République ?",
+"choix": [
+"Le Premier ministre",
+"Le président de l'Assemblée nationale",
+"Le président du Conseil constitutionnel",
+"Le président du Sénat"
+],
+"r": 3,
+"exp": "Alain Poher, président du Sénat, a ainsi assuré l'intérim à deux reprises, en 1969 et en 1974. C'est le Conseil constitutionnel qui constate l'empêchement ou la vacance.",
+"lien": "Le président de la République"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "Quel Premier ministre détient le record d'utilisation de l'article 49.3, avec 28 recours ?",
+"choix": [
+"Michel Rocard",
+"Élisabeth Borne",
+"Raymond Barre",
+"Édouard Balladur"
+],
+"r": 0,
+"exp": "Michel Rocard l'a utilisé entre 1988 et 1991, sans majorité absolue. Élisabeth Borne y a eu recours 23 fois entre 2022 et 2023. Depuis 2008, il n'est utilisable sans limite que pour les textes budgétaires.",
+"lien": "Le 49.3 et les outils du Gouvernement face au Parlement"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "Combien de parrainages d'élus faut-il au minimum pour être candidat à l'élection présidentielle ?",
+"choix": [
+"1 000",
+"500",
+"250",
+"300"
+],
+"r": 1,
+"exp": "Ils doivent provenir d'au moins 30 départements ou collectivités d'outre-mer, sans que plus d'un dixième viennent du même territoire. Les noms des parrains sont publiés.",
+"lien": "Le président de la République"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "Combien de cohabitations la Ve République a-t-elle connues ?",
+"choix": [
+"Deux",
+"Quatre",
+"Trois",
+"Cinq"
+],
+"r": 2,
+"exp": "Mitterrand-Chirac (1986-1988), Mitterrand-Balladur (1993-1995) et Chirac-Jospin (1997-2002), soit environ neuf années au total. La troisième est née d'une dissolution décidée par le président lui-même.",
+"lien": "La cohabitation"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "Quel âge minimum faut-il avoir pour être candidat aux élections sénatoriales ?",
+"choix": [
+"18 ans",
+"23 ans",
+"30 ans",
+"24 ans"
+],
+"r": 3,
+"exp": "Les sénateurs sont élus pour six ans et le Sénat est renouvelé par moitié tous les trois ans, en septembre. Pour la présidentielle comme pour les législatives, l'âge minimal est de 18 ans.",
+"lien": "Le Sénat"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "En quelle année la loi Defferre a-t-elle lancé la décentralisation ?",
+"choix": [
+"1982",
+"1958",
+"1969",
+"2003"
+],
+"r": 0,
+"exp": "La loi du 2 mars 1982 a remplacé la tutelle du préfet par un contrôle de légalité a posteriori. La révision de 2003 a ensuite inscrit dans la Constitution que l'organisation de la République est décentralisée.",
+"lien": "La décentralisation"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "En quelle année l'institution préfectorale a-t-elle été créée ?",
+"choix": [
+"1789",
+"1800",
+"1815",
+"1871"
+],
+"r": 1,
+"exp": "Elle est née de la loi du 28 pluviôse an VIII (17 février 1800), sous le Consulat. De 1982 à 1988, les préfets se sont officiellement appelés « commissaires de la République ».",
+"lien": "Le préfet et l'État dans les territoires"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "Quel établissement a succédé en 2022 à l'ENA (École nationale d'administration) ?",
+"choix": [
+"L'École de guerre",
+"L'IEP (Institut d'études politiques) de Paris",
+"L'INSP (Institut national du service public)",
+"L'ENM (École nationale de la magistrature)"
+],
+"r": 2,
+"exp": "L'ENA avait été créée par l'ordonnance du 9 octobre 1945, à l'initiative du général de Gaulle et de Michel Debré. Elle a formé quatre présidents de la République.",
+"lien": "Les grands corps et la formation des hauts fonctionnaires"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "En quelle année a été créée la CNIL (Commission nationale de l'informatique et des libertés) ?",
+"choix": [
+"1958",
+"1995",
+"2011",
+"1978"
+],
+"r": 3,
+"exp": "La loi « Informatique et libertés » de 1978 est la première à employer l'expression « autorité administrative indépendante ». Seule la loi peut créer une telle autorité.",
+"lien": "Les autorités administratives indépendantes"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "En quelle année Mayotte est-elle devenue un département ?",
+"choix": [
+"2011",
+"1946",
+"1976",
+"2003"
+],
+"r": 0,
+"exp": "Ce changement de statut a suivi une consultation organisée en 2009. Mayotte est l'un des cinq DROM (départements et régions d'outre-mer), avec la Guadeloupe, la Martinique, la Guyane et La Réunion.",
+"lien": "L'outre-mer"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "Quels sont les trois versants de la fonction publique ?",
+"choix": [
+"État, militaire et judiciaire",
+"État, territoriale et hospitalière",
+"Nationale, régionale et communale",
+"Civile, militaire et hospitalière"
+],
+"r": 1,
+"exp": "Le recrutement par concours découle de l'article 6 de la Déclaration de 1789, selon lequel tous les citoyens sont également admissibles aux emplois publics. Les règles figurent depuis 2022 dans le Code général de la fonction publique.",
+"lien": "La fonction publique"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "Quelle part des parlementaires faut-il pour lancer un référendum d'initiative partagée ?",
+"choix": [
+"Un dixième",
+"La moitié",
+"Un cinquième",
+"Un tiers"
+],
+"r": 2,
+"exp": "Ces 185 parlementaires doivent ensuite être soutenus par un dixième des électeurs inscrits, soit environ 4,9 millions de signatures. Cette procédure existe depuis la révision de 2008.",
+"lien": "Le référendum"
+},
+{
+"theme": "etat",
+"niveau": 2,
+"q": "Quelle est la durée maximale d'une commission d'enquête parlementaire ?",
+"choix": [
+"Trois mois",
+"Un an",
+"Deux ans",
+"Six mois"
+],
+"r": 3,
+"exp": "Prévues par l'article 51-2 de la Constitution, ces commissions peuvent convoquer toute personne, et le faux témoignage y est puni pénalement. Elles ne peuvent pas enquêter sur des faits faisant l'objet de poursuites judiciaires en cours.",
+"lien": "Le contrôle du Gouvernement par le Parlement"
+},
+{
+"theme": "etat",
+"niveau": 3,
+"q": "Sur quoi portait le référendum d'avril 1969, rejeté par les électeurs ?",
+"choix": [
+"La création des régions et la réforme du Sénat",
+"L'élection du président au suffrage universel direct",
+"L'élargissement des Communautés européennes",
+"L'autodétermination de l'Algérie"
+],
+"r": 0,
+"exp": "Le « non » l'emporta avec 52,41 % des suffrages exprimés, et le général de Gaulle quitta le pouvoir. C'est le seul échec d'un référendum sous sa présidence.",
+"lien": "Le référendum"
+},
+{
+"theme": "etat",
+"niveau": 3,
+"q": "Quel article de la Constitution énumère les matières qui relèvent du domaine de la loi ?",
+"choix": [
+"L'article 37",
+"L'article 34",
+"L'article 49",
+"L'article 16"
+],
+"r": 1,
+"exp": "Droits civiques, nationalité, droit pénal ou impôts relèvent de la loi. Tout le reste relève du pouvoir réglementaire du Gouvernement, selon l'article 37.",
+"lien": "Comment une loi est votée"
+},
+{
+"theme": "etat",
+"niveau": 3,
+"q": "De quand date la règle du « double droit du sol », qui rend Français l'enfant né en France d'un parent lui-même né en France ?",
+"choix": [
+"1804",
+"1889",
+"1851",
+"1945"
+],
+"r": 2,
+"exp": "Elle figure aujourd'hui à l'article 19-3 du Code civil et concerne par exemple les petits-enfants d'immigrés. Le droit français combine droit du sang et droit du sol.",
+"lien": "La nationalité française"
+},
+{
+"theme": "etat",
+"niveau": 3,
+"q": "En quelle année le drapeau tricolore est-il devenu pavillon national ?",
+"choix": [
+"1789",
+"1830",
+"1880",
+"1794"
+],
+"r": 3,
+"exp": "Un décret du 15 février 1794 en fait le pavillon national. Le bleu et le rouge sont les couleurs de Paris, le blanc celle de la monarchie ; 1880 est l'année où le 14 juillet devient fête nationale.",
+"lien": "Les symboles de la République"
+},
+{
+"theme": "etat",
+"niveau": 3,
+"q": "De la fusion de quelles autorités est née l'Arcom (Autorité de régulation de la communication audiovisuelle et numérique) en 2022 ?",
+"choix": [
+"Le CSA et la Hadopi",
+"La CNIL et le CSA",
+"L'Arcep et la Hadopi",
+"Le CSA et l'Arcep"
+],
+"r": 0,
+"exp": "Le CSA (Conseil supérieur de l'audiovisuel) et la Hadopi (Haute Autorité pour la diffusion des œuvres et la protection des droits sur internet) ont fusionné. La CNIL (Commission nationale de l'informatique et des libertés) et l'Arcep (Autorité de régulation des communications électroniques, des postes et de la distribution de la presse) existent toujours.",
+"lien": "Les autorités administratives indépendantes"
+},
+{
+"theme": "etat",
+"niveau": 3,
+"q": "Depuis quelle année l'hôtel de Matignon est-il la résidence du chef du Gouvernement ?",
+"choix": [
+"1958",
+"1935",
+"1873",
+"1946"
+],
+"r": 1,
+"exp": "L'Élysée, lui, est la résidence du président de la République depuis 1848, puis de façon continue depuis 1873. Matignon abrite aussi les services du Premier ministre, comme le SGG (Secrétariat général du Gouvernement).",
+"lien": "L'Élysée, Matignon et les ministères"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "Selon l'article 15 de la Constitution, qui est le chef des armées ?",
+"choix": [
+"Le président de la République",
+"Le Premier ministre",
+"Le ministre des Armées",
+"Le chef d'état-major des armées"
+],
+"r": 0,
+"exp": "Le président préside les conseils de défense et décide de l'engagement des forces. Le Premier ministre, lui, est « responsable de la défense nationale » selon l'article 21.",
+"lien": "Qui commande les armées ?"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "Quelle est la devise de la Légion étrangère ?",
+"choix": [
+"Honneur et Patrie",
+"Legio Patria Nostra",
+"Qui ose gagne",
+"Ne pas subir"
+],
+"r": 1,
+"exp": "Elle signifie « la Légion est notre patrie ». « Honneur et Patrie » est la devise de la Légion d'honneur, et « Qui ose gagne » celle des parachutistes du 1er RPIMa (régiment de parachutistes d'infanterie de marine).",
+"lien": "La Légion étrangère"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "Comment s'appelle le porte-avions à propulsion nucléaire de la Marine nationale ?",
+"choix": [
+"Clemenceau",
+"Foch",
+"Charles-de-Gaulle",
+"Richelieu"
+],
+"r": 2,
+"exp": "Il est au cœur du groupe aéronaval et a pour port d'attache Toulon, premier port militaire français. Le Clemenceau et le Foch étaient ses prédécesseurs à propulsion classique.",
+"lien": "La Marine nationale"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "Depuis 2009, sous l'autorité de quel ministre la Gendarmerie nationale est-elle placée pour ses missions et son budget ?",
+"choix": [
+"Le ministre des Armées",
+"Le ministre de la Justice",
+"Le Premier ministre",
+"Le ministre de l'Intérieur"
+],
+"r": 3,
+"exp": "La loi du 3 août 2009 l'a rapprochée de la police nationale, mais les gendarmes restent des militaires : pas de droit de grève, disponibilité permanente, logement en caserne.",
+"lien": "La Gendarmerie nationale"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "Quelle grande école forme les officiers de l'armée de Terre recrutés sur concours après classes préparatoires ?",
+"choix": [
+"L'École spéciale militaire de Saint-Cyr",
+"L'École navale",
+"L'École polytechnique",
+"L'École de l'air et de l'espace"
+],
+"r": 0,
+"exp": "Fondée par Bonaparte en 1802, elle fait partie de l'Académie militaire de Saint-Cyr Coëtquidan, à Guer (Morbihan). La scolarité dure trois ans.",
+"lien": "Devenir militaire : recrutement et grandes écoles"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "En quelle année l'armée de l'Air est-elle devenue l'armée de l'Air et de l'Espace ?",
+"choix": [
+"2010",
+"2020",
+"2017",
+"1934"
+],
+"r": 1,
+"exp": "Le changement de nom date du 11 septembre 2020. L'armée de l'Air était devenue une armée autonome en 1934 ; le Commandement de l'espace a été créé en 2019 à Toulouse.",
+"lien": "L'armée de l'Air et de l'Espace"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "Dans la Marine nationale, quel grade correspond à celui de soldat de 2e classe ?",
+"choix": [
+"Mousse",
+"Quartier-maître",
+"Matelot",
+"Second maître"
+],
+"r": 2,
+"exp": "Le matelot ne porte aucun insigne. Les marins se répartissent en équipage (militaires du rang), officiers mariniers (sous-officiers) et officiers de marine.",
+"lien": "Les grades de la Marine nationale"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "Combien de SNLE (sous-marins nucléaires lanceurs d'engins) la France possède-t-elle ?",
+"choix": [
+"2",
+"6",
+"10",
+"4"
+],
+"r": 3,
+"exp": "De la classe Le Triomphant, ils sont armés du missile M51 et basés à l'Île Longue (Finistère). Au moins l'un d'eux est en patrouille en permanence depuis 1972.",
+"lien": "La dissuasion nucléaire"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "Depuis quelle année la France possède-t-elle l'arme nucléaire ?",
+"choix": [
+"1960",
+"1945",
+"1968",
+"1974"
+],
+"r": 0,
+"exp": "Le premier essai a eu lieu à Reggane, au Sahara, en 1960. La dissuasion est devenue opérationnelle en 1964 avec les bombardiers Mirage IV.",
+"lien": "La dissuasion nucléaire"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "En quelle année une loi a-t-elle suspendu le service militaire obligatoire ?",
+"choix": [
+"1989",
+"1997",
+"2001",
+"1962"
+],
+"r": 1,
+"exp": "La loi du 28 octobre 1997, décidée par Jacques Chirac, a suspendu et non supprimé le service : il pourrait être rétabli par la loi. Les derniers appelés ont quitté les armées en 2001.",
+"lien": "Journée de mobilisation, SNU et nouveau service national"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "Quelle est la plus haute distinction française ?",
+"choix": [
+"L'ordre national du Mérite",
+"La médaille militaire",
+"La Légion d'honneur",
+"L'ordre de la Libération"
+],
+"r": 2,
+"exp": "Créée par Bonaparte le 19 mai 1802, elle récompense des mérites civils comme militaires. Le président de la République en est le grand maître.",
+"lien": "Maréchal de France, dignités et décorations"
+},
+{
+"theme": "armee",
+"niveau": 1,
+"q": "Quelle sainte est la patronne des artilleurs ?",
+"choix": [
+"Sainte Geneviève",
+"Sainte Jeanne d'Arc",
+"Sainte Odile",
+"Sainte Barbe"
+],
+"r": 3,
+"exp": "Elle est fêtée le 4 décembre et c'est aussi la patronne du génie. L'École d'artillerie est installée à Draguignan (Var).",
+"lien": "L'artillerie"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "Quel souverain a créé la Légion étrangère, en 1831 ?",
+"choix": [
+"Louis-Philippe",
+"Napoléon Ier",
+"Charles X",
+"Napoléon III"
+],
+"r": 0,
+"exp": "L'ordonnance du 10 mars 1831 visait à accueillir des volontaires étrangers au service de la France. La Légion célèbre chaque année le combat de Camerone (Mexique, 30 avril 1863).",
+"lien": "La Légion étrangère"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "De quelle institution de l'Ancien Régime la Gendarmerie nationale est-elle l'héritière ?",
+"choix": [
+"Le guet royal",
+"La Maréchaussée",
+"Les mousquetaires du roi",
+"La garde suisse"
+],
+"r": 1,
+"exp": "Elle a pris le nom de Gendarmerie nationale en 1791. Le modèle de force de police à statut militaire existe aussi en Italie (Carabinieri) et en Espagne (Guardia Civil).",
+"lien": "La Gendarmerie nationale"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "Dans la Marine nationale, quel grade équivaut à celui de colonel ?",
+"choix": [
+"Capitaine de frégate",
+"Capitaine de corvette",
+"Capitaine de vaisseau",
+"Contre-amiral"
+],
+"r": 2,
+"exp": "Le capitaine de vaisseau porte cinq galons or. Le capitaine de frégate équivaut à lieutenant-colonel, le capitaine de corvette à commandant, et le contre-amiral à général de brigade.",
+"lien": "Les grades de la Marine nationale"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "Quelle unité est en général commandée par un capitaine ?",
+"choix": [
+"La section",
+"Le régiment",
+"La brigade",
+"La compagnie"
+],
+"r": 3,
+"exp": "Une compagnie regroupe de 100 à 200 militaires. Dans la cavalerie, on parle d'escadron, et dans l'artillerie de batterie.",
+"lien": "De l'équipe à l'armée : les échelons et leurs effectifs"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "Quelle unité militaire, créée par Napoléon Ier en 1811, protège Paris et la petite couronne contre les incendies ?",
+"choix": [
+"La Brigade de sapeurs-pompiers de Paris",
+"La Garde républicaine",
+"Le Bataillon de marins-pompiers de Marseille",
+"Le Régiment de sécurité civile"
+],
+"r": 0,
+"exp": "La BSPP (Brigade de sapeurs-pompiers de Paris) a été créée après l'incendie de l'ambassade d'Autriche. Unité de l'armée de Terre relevant du génie, elle est placée pour emploi sous l'autorité du préfet de police.",
+"lien": "Le génie et les militaires du secours"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "Où est installé le Commandement de la Légion étrangère ?",
+"choix": [
+"Castelnaudary",
+"Aubagne",
+"Calvi",
+"Nîmes"
+],
+"r": 1,
+"exp": "Le 1er régiment étranger y est aussi stationné. Castelnaudary accueille la formation des engagés (4e régiment étranger) et Calvi le 2e régiment étranger de parachutistes.",
+"lien": "La Légion étrangère"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "Quel état-major interarmes, créé en 1992, planifie et conduit les opérations des forces spéciales ?",
+"choix": [
+"La Direction du renseignement militaire",
+"Le service Action de la DGSE",
+"Le Commandement des opérations spéciales",
+"Le Commandement de la cyberdéfense"
+],
+"r": 2,
+"exp": "Le COS (Commandement des opérations spéciales) est placé sous l'autorité du chef d'état-major des armées. Il ne doit pas être confondu avec le service Action de la DGSE (Direction générale de la sécurité extérieure), qui mène des opérations clandestines.",
+"lien": "Les forces spéciales"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "À quel ministre la DGSE (Direction générale de la sécurité extérieure) est-elle rattachée ?",
+"choix": [
+"Le ministre de l'Intérieur",
+"Le ministre des Affaires étrangères",
+"Le Premier ministre",
+"Le ministre des Armées"
+],
+"r": 3,
+"exp": "Créée en 1982 pour succéder au SDECE (Service de documentation extérieure et de contre-espionnage), elle a son siège boulevard Mortier, à Paris. Le renseignement intérieur relève de la DGSI (Direction générale de la sécurité intérieure).",
+"lien": "Le renseignement militaire et extérieur"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "Quel est le calibre du canon automoteur CAESAR (camion équipé d'un système d'artillerie) ?",
+"choix": [
+"155 mm",
+"105 mm",
+"120 mm",
+"75 mm"
+],
+"r": 0,
+"exp": "Monté sur camion, il porte à environ 40 km et est devenu célèbre par sa livraison à l'Ukraine. Une version Mk II est en commande.",
+"lien": "L'artillerie"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "En quelle année la Garde nationale a-t-elle été créée, après les attentats de 2015 et 2016 ?",
+"choix": [
+"2001",
+"2016",
+"2008",
+"2020"
+],
+"r": 1,
+"exp": "Créée par un décret du 13 octobre 2016, elle n'est pas une force nouvelle mais la bannière commune des réservistes opérationnels des ministères des Armées et de l'Intérieur.",
+"lien": "La réserve opérationnelle et la Garde nationale"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "Selon l'article 35 de la Constitution, qui autorise la déclaration de guerre ?",
+"choix": [
+"Le président de la République seul",
+"Le Conseil de défense et de sécurité nationale",
+"Le Parlement",
+"Le Conseil constitutionnel"
+],
+"r": 2,
+"exp": "Depuis la révision de 2008, le Gouvernement doit aussi informer le Parlement de toute intervention des forces armées à l'étranger. Le Parlement vote le budget et les lois de programmation militaire.",
+"lien": "Qui commande les armées ?"
+},
+{
+"theme": "armee",
+"niveau": 2,
+"q": "Sous quel nom la journée défense et citoyenneté a-t-elle été créée en 1998 ?",
+"choix": [
+"Service national universel",
+"Journée nationale du réserviste",
+"Préparation militaire supérieure",
+"Journée d'appel de préparation à la défense"
+],
+"r": 3,
+"exp": "La JAPD (journée d'appel de préparation à la défense) est devenue la JDC (journée défense et citoyenneté). Elle concerne environ 800 000 jeunes par an, et son certificat est exigé jusqu'à 25 ans pour le baccalauréat ou le permis de conduire.",
+"lien": "Journée de mobilisation, SNU et nouveau service national"
+},
+{
+"theme": "armee",
+"niveau": 3,
+"q": "Quel général a été élevé, à titre posthume, à la dignité de maréchal de France en 1984 ?",
+"choix": [
+"Pierre Koenig",
+"Alphonse Juin",
+"Jean de Lattre de Tassigny",
+"Philippe Leclerc de Hauteclocque"
+],
+"r": 0,
+"exp": "Vainqueur de Bir Hakeim, il est le dernier à avoir reçu cette dignité. Alphonse Juin fut le dernier maréchal vivant (élevé en 1952) ; de Lattre et Leclerc ont été faits maréchaux à titre posthume en 1952.",
+"lien": "Maréchal de France, dignités et décorations"
+},
+{
+"theme": "armee",
+"niveau": 3,
+"q": "Quelle composante de la dissuasion nucléaire française a été démantelée en 1996 ?",
+"choix": [
+"La Force océanique stratégique",
+"Les missiles sol-sol du plateau d'Albion",
+"La Force aéronavale nucléaire",
+"Les Forces aériennes stratégiques"
+],
+"r": 1,
+"exp": "Depuis, la dissuasion repose sur deux composantes : océanique (sous-marins) et aéroportée (Rafale armés du missile ASMPA-R (air-sol moyenne portée amélioré rénové)). Seul le président peut ordonner l'emploi de l'arme nucléaire.",
+"lien": "La dissuasion nucléaire"
+},
+{
+"theme": "armee",
+"niveau": 3,
+"q": "Comment surnomme-t-on les soldats de l'arme du train ?",
+"choix": [
+"Les biffins",
+"Les sapeurs",
+"Les tringlots",
+"Les bigors"
+],
+"r": 2,
+"exp": "Le train, arme de la logistique et des mouvements, a été créé par Napoléon en 1807 sous le nom de « train des équipages ». Les écoles du train et du matériel sont regroupées à Bourges.",
+"lien": "La logistique et les services de soutien"
+},
+{
+"theme": "armee",
+"niveau": 3,
+"q": "Dans quelle ville se trouve l'École des transmissions ?",
+"choix": [
+"Draguignan",
+"Angers",
+"Bourges",
+"Cesson-Sévigné"
+],
+"r": 3,
+"exp": "Située près de Rennes, elle forme aussi aux métiers du cyber. L'arme des transmissions a été créée en 1942 comme arme distincte du génie, dont l'école est à Angers.",
+"lien": "Les transmissions et la cyberdéfense"
+},
+{
+"theme": "armee",
+"niveau": 3,
+"q": "Dans la Marine nationale, quel grade équivaut à celui de sergent ?",
+"choix": [
+"Second maître",
+"Quartier-maître de 1re classe",
+"Maître",
+"Premier maître"
+],
+"r": 0,
+"exp": "Le second maître est le premier grade des officiers mariniers. Le maître équivaut à sergent-chef, le premier maître à adjudant et le quartier-maître de 1re classe à caporal-chef.",
+"lien": "Les grades de la Marine nationale"
+},
+{
+"theme": "armee",
+"niveau": 3,
+"q": "Combien de villes ont été faites Compagnons de la Libération ?",
+"choix": [
+"1",
+"5",
+"10",
+"18"
+],
+"r": 1,
+"exp": "Créé par le général de Gaulle le 16 novembre 1940 et clos en 1946, l'ordre de la Libération compte 1 038 compagnons, 5 villes et 18 unités combattantes.",
+"lien": "Maréchal de France, dignités et décorations"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "Quel garde des Sceaux a défendu l'abolition de la peine de mort en 1981 ?",
+"choix": [
+"Robert Badinter",
+"Simone Veil",
+"Élisabeth Guigou",
+"Alain Peyrefitte"
+],
+"r": 0,
+"exp": "La loi du 9 octobre 1981 a aboli la peine de mort ; cette interdiction a été inscrite dans la Constitution en 2007 (article 66-1).",
+"lien": "Le Code pénal"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "Combien de membres nommés compte le Conseil constitutionnel ?",
+"choix": [
+"12",
+"9",
+"7",
+"15"
+],
+"r": 1,
+"exp": "Ils sont nommés pour neuf ans non renouvelables : trois par le président de la République, trois par le président de l'Assemblée nationale et trois par le président du Sénat. Le Conseil est renouvelé par tiers tous les trois ans.",
+"lien": "Le Conseil constitutionnel et la QPC"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "Quelle juridiction juge les crimes les plus graves, comme le meurtre, avec la participation de jurés ?",
+"choix": [
+"Le tribunal correctionnel",
+"Le tribunal de police",
+"La cour d'assises",
+"Le conseil de prud'hommes"
+],
+"r": 2,
+"exp": "En première instance, elle réunit trois magistrats professionnels et six jurés ; en appel, trois magistrats et neuf jurés. Les crimes punis de 15 ou 20 ans relèvent désormais de la cour criminelle départementale.",
+"lien": "Les juridictions pénales"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "Quelle juridiction tranche les litiges entre un salarié et son employeur nés d'un contrat de travail ?",
+"choix": [
+"Le tribunal de commerce",
+"Le tribunal administratif",
+"Le tribunal de police",
+"Le conseil de prud'hommes"
+],
+"r": 3,
+"exp": "Le premier conseil de prud'hommes a été créé à Lyon en 1806. Il est paritaire : la moitié des conseillers représentent les salariés, l'autre moitié les employeurs.",
+"lien": "Le conseil de prud'hommes"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "En quelle année le Code civil a-t-il été promulgué ?",
+"choix": [
+"1804",
+"1789",
+"1810",
+"1958"
+],
+"r": 0,
+"exp": "Voulu par Napoléon Bonaparte, il a été rédigé par Portalis, Tronchet, Bigot de Préameneu et Maleville. L'année 1810 est celle du premier Code pénal.",
+"lien": "Le Code civil"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "Comment le droit pénal classe-t-il les infractions selon leur gravité croissante ?",
+"choix": [
+"Fautes, délits, crimes",
+"Contraventions, délits, crimes",
+"Délits, contraventions, crimes",
+"Contraventions, crimes, délits"
+],
+"r": 1,
+"exp": "Cette classification, posée par l'article 111-1 du Code pénal, détermine la juridiction compétente : tribunal de police, tribunal correctionnel, puis cour criminelle départementale ou cour d'assises.",
+"lien": "Les juridictions pénales"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "Dans quelle ville siège la CEDH (Cour européenne des droits de l'homme) ?",
+"choix": [
+"Luxembourg",
+"La Haye",
+"Strasbourg",
+"Bruxelles"
+],
+"r": 2,
+"exp": "Elle relève du Conseil de l'Europe (46 États) et non de l'Union européenne, dont la Cour de justice siège à Luxembourg. On peut la saisir après avoir épuisé les recours nationaux, dans un délai de 4 mois.",
+"lien": "Les juridictions européennes et internationales"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "Quelle est la plus haute juridiction de l'ordre administratif ?",
+"choix": [
+"La Cour de cassation",
+"Le Conseil constitutionnel",
+"La Cour des comptes",
+"Le Conseil d'État"
+],
+"r": 3,
+"exp": "La Cour de cassation est au sommet de l'ordre judiciaire. Cette dualité remonte à la loi des 16 et 24 août 1790, qui interdit aux juges judiciaires de juger l'administration.",
+"lien": "Les deux ordres de juridiction"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "Quel principe veut qu'une personne poursuivie soit considérée comme non coupable tant que sa culpabilité n'a pas été établie ?",
+"choix": [
+"La présomption d'innocence",
+"Le principe du contradictoire",
+"L'autorité de la chose jugée",
+"L'opportunité des poursuites"
+],
+"r": 0,
+"exp": "Elle figure à l'article 9 de la Déclaration de 1789. C'est à l'accusation de prouver la culpabilité, et le doute profite à l'accusé.",
+"lien": "Les grands principes de la justice"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "Quel juge du tribunal judiciaire est compétent pour le divorce et la résidence des enfants ?",
+"choix": [
+"Le juge des enfants",
+"Le juge aux affaires familiales",
+"Le juge de l'application des peines",
+"Le juge d'instruction"
+],
+"r": 1,
+"exp": "Le JAF (juge aux affaires familiales) fixe aussi les pensions alimentaires et peut délivrer des ordonnances de protection aux victimes de violences conjugales.",
+"lien": "Le tribunal judiciaire et les tribunaux de proximité"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "Quelle est la durée initiale d'une garde à vue de droit commun ?",
+"choix": [
+"48 heures",
+"12 heures",
+"24 heures",
+"72 heures"
+],
+"r": 2,
+"exp": "Elle peut être renouvelée une fois sur autorisation du procureur, et aller jusqu'à 96 heures en criminalité organisée. Le gardé à vue a notamment le droit d'être assisté d'un avocat et de garder le silence.",
+"lien": "Le procès pénal pas à pas"
+},
+{
+"theme": "justice",
+"niveau": 1,
+"q": "Comment surnomme-t-on les magistrats du parquet, qui se lèvent à l'audience pour requérir ?",
+"choix": [
+"La magistrature assise",
+"Les juges du fond",
+"Les juges consulaires",
+"La magistrature debout"
+],
+"r": 3,
+"exp": "Les juges, qui restent assis, forment le « siège ». Le corps est unique : un magistrat peut passer du siège au parquet au cours de sa carrière.",
+"lien": "Les magistrats"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "Quel est le rôle de la Cour de cassation ?",
+"choix": [
+"Vérifier la bonne application du droit, sans rejuger les faits",
+"Rejuger entièrement l'affaire en troisième degré",
+"Juger les litiges avec l'administration",
+"Contrôler la conformité des lois à la Constitution avant leur promulgation"
+],
+"r": 0,
+"exp": "Si elle constate une erreur de droit, elle casse la décision et renvoie l'affaire devant une autre juridiction. Créée en 1790 sous le nom de Tribunal de cassation, elle siège sur l'île de la Cité.",
+"lien": "La Cour de cassation"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "Depuis quelle date un justiciable peut-il poser une QPC (question prioritaire de constitutionnalité) ?",
+"choix": [
+"Le 23 juillet 2008",
+"Le 1er mars 2010",
+"Le 16 juillet 1971",
+"Le 4 octobre 1958"
+],
+"r": 1,
+"exp": "Introduite par la révision du 23 juillet 2008, la QPC est filtrée par le Conseil d'État ou la Cour de cassation. Une disposition jugée contraire à la Constitution est abrogée.",
+"lien": "Le Conseil constitutionnel et la QPC"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "Combien la France compte-t-elle de cours d'appel ?",
+"choix": [
+"42",
+"9",
+"36",
+"101"
+],
+"r": 2,
+"exp": "Trente d'entre elles sont en métropole ; leur ressort couvre en général deux à quatre départements. 42 est le nombre de tribunaux administratifs, 9 celui des cours administratives d'appel.",
+"lien": "La cour d'appel"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "Le tribunal judiciaire, créé le 1er janvier 2020, est issu de la fusion de quelles juridictions ?",
+"choix": [
+"Les tribunaux de commerce et les conseils de prud'hommes",
+"Les tribunaux correctionnels et les tribunaux de police",
+"Les tribunaux administratifs et les cours d'appel",
+"Les tribunaux de grande instance et les tribunaux d'instance"
+],
+"r": 3,
+"exp": "On compte 164 tribunaux judiciaires, en général un ou deux par département. Ils abritent de nombreux juges spécialisés et les formations pénales de première instance.",
+"lien": "Le tribunal judiciaire et les tribunaux de proximité"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "Qui sont les juges du tribunal de commerce ?",
+"choix": [
+"Des juges consulaires élus et bénévoles, issus du monde de l'entreprise",
+"Des magistrats professionnels issus de l'École nationale de la magistrature",
+"Des jurés tirés au sort sur les listes électorales",
+"Des avocats désignés par le bâtonnier"
+],
+"r": 0,
+"exp": "Cette originalité remonte à l'édit de Charles IX de 1563, qui créa à Paris une juridiction consulaire de marchands. En appel, l'affaire est jugée par des magistrats professionnels.",
+"lien": "Le tribunal de commerce et les tribunaux des activités économiques"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "Qui la CJR (Cour de justice de la République) juge-t-elle ?",
+"choix": [
+"Le président de la République",
+"Les membres du Gouvernement, pour les actes commis dans l'exercice de leurs fonctions",
+"Les parlementaires",
+"Les magistrats"
+],
+"r": 1,
+"exp": "Créée en 1993 après l'affaire du sang contaminé, elle compte 15 juges : 6 députés, 6 sénateurs et 3 magistrats de la Cour de cassation. Le président de la République, lui, ne peut être que destitué, par le Parlement constitué en Haute Cour.",
+"lien": "La Cour de justice de la République et la Haute Cour"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "En quelle année la Cour des comptes a-t-elle été créée ?",
+"choix": [
+"1799",
+"1958",
+"1807",
+"1790"
+],
+"r": 2,
+"exp": "Créée par Napoléon Ier, elle siège rue Cambon, à Paris. Ses membres sont des magistrats inamovibles, et elle certifie chaque année les comptes de l'État.",
+"lien": "La Cour des comptes et les chambres régionales des comptes"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "Selon le Code de la justice pénale des mineurs, en dessous de quel âge un mineur est-il présumé ne pas avoir de discernement ?",
+"choix": [
+"10 ans",
+"16 ans",
+"15 ans",
+"13 ans"
+],
+"r": 3,
+"exp": "Ce code, entré en vigueur le 30 septembre 2021, a remplacé l'ordonnance du 2 février 1945. Il s'agit d'une présomption simple, qui peut être renversée.",
+"lien": "Le juge des enfants et le tribunal pour enfants"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "Quel est en principe le délai pour former un recours pour excès de pouvoir contre une décision administrative ?",
+"choix": [
+"2 mois",
+"1 mois",
+"6 mois",
+"1 an"
+],
+"r": 0,
+"exp": "Ce recours vise à faire annuler une décision illégale, et l'avocat n'y est pas obligatoire. En cas d'urgence, le référé-liberté permet d'obtenir une décision en 48 heures.",
+"lien": "Les recours contre l'administration"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "Quel juriste a théorisé la hiérarchie des normes, souvent représentée sous forme de pyramide ?",
+"choix": [
+"Montesquieu",
+"Hans Kelsen",
+"Jean-Étienne-Marie Portalis",
+"Carl Schmitt"
+],
+"r": 1,
+"exp": "Selon ce juriste autrichien du XXe siècle, une norme inférieure doit respecter toutes celles qui lui sont supérieures. En France, la Constitution et le bloc de constitutionnalité sont au sommet.",
+"lien": "La hiérarchie des normes"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "Quel est le délai pour faire appel d'un jugement du tribunal correctionnel ?",
+"choix": [
+"1 mois",
+"2 mois",
+"10 jours",
+"5 jours"
+],
+"r": 2,
+"exp": "Le délai court à compter du prononcé ou de la signification. En matière civile, le délai d'appel d'un jugement au fond est d'un mois.",
+"lien": "La cour d'appel"
+},
+{
+"theme": "justice",
+"niveau": 2,
+"q": "Quand le Code pénal actuel est-il entré en vigueur ?",
+"choix": [
+"Le 1er janvier 1811",
+"Le 9 octobre 1981",
+"Le 1er janvier 1959",
+"Le 1er mars 1994"
+],
+"r": 3,
+"exp": "Il a remplacé le Code pénal de 1810. Il place symboliquement les atteintes aux personnes avant les atteintes aux biens et introduit la responsabilité pénale des personnes morales.",
+"lien": "Le Code pénal"
+},
+{
+"theme": "justice",
+"niveau": 3,
+"q": "Quel article du Code civil pose aujourd'hui le principe de la responsabilité pour faute, ancien article 1382 ?",
+"choix": [
+"L'article 1240",
+"L'article 1103",
+"L'article 544",
+"L'article 9"
+],
+"r": 0,
+"exp": "La réforme du droit des contrats de 2016 a renuméroté ces articles. L'article 544 définit le droit de propriété, l'article 9 protège la vie privée et l'article 1103 la force obligatoire des contrats.",
+"lien": "Le Code civil"
+},
+{
+"theme": "justice",
+"niveau": 3,
+"q": "En quelle année le Tribunal des conflits a-t-il été créé ?",
+"choix": [
+"1790",
+"1848",
+"1804",
+"1958"
+],
+"r": 1,
+"exp": "Rétabli en 1872, il tranche les questions de compétence entre l'ordre judiciaire et l'ordre administratif. Il est composé à parité de membres du Conseil d'État et de la Cour de cassation.",
+"lien": "Les deux ordres de juridiction"
+},
+{
+"theme": "justice",
+"niveau": 3,
+"q": "Par quel arrêt de 1975 la Cour de cassation a-t-elle accepté d'écarter une loi contraire à un traité ?",
+"choix": [
+"L'arrêt Nicolo",
+"L'arrêt Blanco",
+"L'arrêt Jacques Vabre",
+"La décision Liberté d'association"
+],
+"r": 2,
+"exp": "Le Conseil d'État a suivi avec l'arrêt Nicolo en 1989. C'est le contrôle de conventionnalité, fondé sur l'article 55 de la Constitution.",
+"lien": "La hiérarchie des normes"
+},
+{
+"theme": "justice",
+"niveau": 3,
+"q": "Dans quelle ville est située l'École nationale des greffes ?",
+"choix": [
+"Bordeaux",
+"Agen",
+"Paris",
+"Dijon"
+],
+"r": 3,
+"exp": "Le greffier est un fonctionnaire de catégorie B qui assiste le juge, tient le dossier et authentifie les décisions. Sans greffier, une audience ne peut pas se tenir valablement.",
+"lien": "Avocats, greffiers, commissaires de justice et autres professions"
+},
+{
+"theme": "justice",
+"niveau": 3,
+"q": "Quelle juridiction juge en première instance les crimes punis de 15 ou 20 ans de réclusion commis par des majeurs ?",
+"choix": [
+"La cour criminelle départementale",
+"La cour d'assises",
+"Le tribunal correctionnel",
+"La chambre de l'instruction"
+],
+"r": 0,
+"exp": "Elle juge par exemple le viol ou le vol à main armée. Les crimes punis de 30 ans ou de la perpétuité restent jugés par la cour d'assises, qui connaît aussi de tous les crimes en appel.",
+"lien": "Les juridictions pénales"
+},
+{
+"theme": "justice",
+"niveau": 3,
+"q": "Quelle peut être la durée d'un TIG (travail d'intérêt général) ?",
+"choix": [
+"De 10 à 100 heures",
+"De 20 à 400 heures",
+"De 50 à 1 000 heures",
+"De 1 à 6 mois à temps plein"
+],
+"r": 1,
+"exp": "Ce travail non rémunéré au profit d'une collectivité ou d'une association exige l'accord du condamné. Depuis la réforme entrée en vigueur en 2020, les peines de prison de moins d'un mois sont interdites.",
+"lien": "Les peines et leur exécution"
 }
 ];

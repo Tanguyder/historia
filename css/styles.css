@@ -448,3 +448,78 @@ section,footer{transition:margin-left .25s ease;}
 .quiz-link{margin-top:.8rem;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:20px;padding:.35rem .9rem;font-family:inherit;font-size:.85rem;cursor:pointer;}
 .quiz-end{text-align:center;}
 .quiz-score{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:var(--gold);}
+
+.app-version{cursor:pointer;}
+.app-version:hover{border-color:var(--gold);color:var(--gold);}
+
+.sec-dossier{margin:1.2rem 0 0;max-width:640px;}
+
+/* ===== Outils d'en-tête et réglages ===== */
+.hdr-tools{margin-left:auto;display:flex;gap:.5rem;}
+.hdr-btn{width:42px;height:42px;border-radius:10px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;}
+.hdr-btn:hover{border-color:var(--gold);color:var(--gold);}
+.settings-pop{display:none;position:absolute;right:1.5rem;top:70px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:1rem 1.2rem;z-index:1200;min-width:260px;}
+.settings-pop.open{display:block;}
+.header-inner{position:relative;}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.4rem 0;font-size:.9rem;color:var(--text);}
+.set-btn{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.3rem .6rem;font-family:inherit;color:var(--text);cursor:pointer;}
+.set-btn:hover{border-color:var(--gold);}
+/* ===== Accueil : widgets ===== */
+.home-widgets{display:grid;grid-template-columns:1.3fr 1fr;gap:1.2rem;margin:1.5rem 0 .5rem;}
+.widget{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.1rem 1.3rem;box-shadow:var(--shadow);text-align:left;}
+.widget-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem;}
+.widget-title{font-weight:700;color:#1e3a6e;font-size:.95rem;}
+.widget-meta{font-size:.72rem;color:var(--muted);}
+.widget-nav button{background:var(--bg);border:1px solid var(--border);border-radius:8px;width:30px;height:28px;margin-left:.25rem;cursor:pointer;color:var(--gold);font-size:1rem;}
+.jour-list{list-style:none;margin:0;padding:0;}
+.jour-list li{display:flex;gap:.8rem;padding:.45rem 0;border-top:1px solid var(--border);font-size:.88rem;line-height:1.45;color:var(--text);}
+.jour-list li:first-child{border-top:none;}
+.jy{flex-shrink:0;min-width:76px;font-weight:700;color:var(--gold);}
+.jt em{font-style:normal;font-weight:600;color:var(--muted);}
+.fj-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--text);margin:.2rem 0 .5rem;}
+.fj-ex{font-size:.88rem;color:var(--muted);line-height:1.6;}
+.fj-btn{margin-top:.9rem;padding:.55rem 1.1rem;font-size:.9rem;}
+@media(max-width:800px){.home-widgets{grid-template-columns:1fr;}}
+/* ===== Favoris et fiches lues ===== */
+.fav-btn{margin-top:.8rem;margin-left:.6rem;background:none;border:1px solid var(--border);color:var(--muted);border-radius:20px;padding:.25rem .8rem;font-family:inherit;font-size:.82rem;cursor:pointer;}
+.fav-btn.on{border-color:var(--gold);color:var(--gold);background:rgba(37,99,235,.08);}
+.enc-card.is-read::after{content:'✓ lu';position:absolute;top:10px;right:10px;background:rgba(30,58,110,.85);color:#fff;font-size:.68rem;font-weight:600;padding:.15rem .5rem;border-radius:10px;z-index:3;}
+.biblio-h{font-family:'Playfair Display',serif;color:var(--text);margin:2rem 0 .8rem;font-size:1.3rem;}
+.biblio-list{display:grid;gap:.5rem;}
+.biblio-item{display:flex;justify-content:space-between;gap:1rem;text-align:left;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:.7rem 1rem;font-family:inherit;font-size:.92rem;color:var(--text);cursor:pointer;}
+.biblio-item small{color:var(--muted);white-space:nowrap;}
+.biblio-item:hover{border-color:var(--gold);}
+.biblio-empty,.biblio-stat{color:var(--muted);font-size:.9rem;}
+.biblio-stat{margin-top:1.5rem;}
+/* ===== Grande frise zoomable ===== */
+.fz-wrap{position:relative;background:var(--bg2);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;touch-action:none;margin-top:1rem;}
+#fz-svg{display:block;width:100%;cursor:grab;}
+.fz-bg{fill:transparent;}
+.fz-msg{position:absolute;top:50%;left:0;right:0;text-align:center;color:var(--muted);}
+.fz-lane{font-size:11px;font-weight:700;letter-spacing:.12em;fill:#9fb1cf;}
+.fz-sep{stroke:var(--border);stroke-dasharray:4 4;}
+.fz-axis text{fill:var(--muted);font-size:11px;font-family:Inter,sans-serif;}
+.fz-axis path,.fz-axis line{stroke:#c8daf4;}
+.fz-it{cursor:pointer;}
+.fz-it rect{fill:#2563eb;opacity:.85;}
+.fz-it text{font-size:11px;font-family:Inter,sans-serif;fill:#1a2845;pointer-events:none;}
+.fz-it.k-roi rect{fill:#1e3a6e;}
+.fz-it.k-regime rect,.fz-it.k-empire rect{fill:#7aa3e5;}
+.fz-it.k-revolution rect{fill:#0ea5e9;}
+.fz-it.k-catastrophe rect{fill:#b0434a;}
+.fz-it:hover rect{opacity:1;stroke:#0b1830;stroke-width:1;}
+.fz-legend{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.8rem;font-size:.8rem;color:var(--muted);}
+.fz-legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:.35rem;vertical-align:middle;}
+.lg-roi{background:#1e3a6e;}.lg-regime{background:#7aa3e5;}.lg-evt{background:#2563eb;}.lg-rev{background:#0ea5e9;}.lg-cat{background:#b0434a;}
+/* ===== Mode sombre ===== */
+body.dark{--bg:#0d1626;--bg2:#15213a;--bg3:#1b2a47;--text:#e4ecfa;--muted:#9fb1cf;--border:#2a3c5e;--gold:#7fb0ff;--gold2:#a3c6ff;--shadow:0 4px 20px rgba(0,0,0,.35);}
+body.dark header{background:rgba(13,22,38,.92);}
+body.dark .article-body p{color:#d3def2;}
+body.dark .widget-title,body.dark .sb-head{color:#a9c4f5;}
+body.dark .fz-it text{fill:#e4ecfa;}
+body.dark .quiz-choice.good{background:#173a2a;color:#a8e6c3;}
+body.dark .quiz-choice.bad{background:#3d1c1f;color:#f3b4b4;}
+body.dark .quiz-exp.ok{background:#14301f;}body.dark .quiz-exp.ko{background:#341a1c;}
+body.dark .stat-table td{color:var(--text);}
+body.dark .anec-box{background:rgba(127,176,255,.07);}
+body.dark .hero h1{color:var(--text);}

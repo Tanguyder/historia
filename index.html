@@ -13,13 +13,21 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Historia">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=40">
+<link rel="stylesheet" href="css/styles.css?v=45">
 </head>
 <body>
 <header>
   <div class="header-inner">
     <button class="sb-toggle" onclick="toggleSidebar()" aria-label="Ouvrir ou fermer le sommaire" title="Sommaire">☰</button>
     <div class="logo" onclick="showSection('home')">HISTO<span>RIA</span></div>
+    <div class="hdr-tools">
+      <button class="hdr-btn" onclick="showSection('biblio')" title="Mes favoris et lectures" aria-label="Ma bibliothèque">★</button>
+      <button class="hdr-btn" onclick="toggleSettings()" title="Affichage" aria-label="Réglages d'affichage">Aa</button>
+    </div>
+    <div class="settings-pop" id="settings-pop">
+      <div class="set-row"><span>Mode sombre</span><button class="set-btn" id="set-dark" onclick="setDark()">Activer</button></div>
+      <div class="set-row"><span>Taille du texte</span><span><button class="set-btn" onclick="setFont(-1)">A−</button> <button class="set-btn" onclick="setFont(0)">A</button> <button class="set-btn" onclick="setFont(1)">A+</button></span></div>
+    </div>
   </div>
 </header>
 <aside id="sidebar" aria-label="Sommaire"></aside>
@@ -37,12 +45,20 @@
       <input type="search" id="global-search" placeholder="Rechercher un personnage, un événement, un lieu…" autocomplete="off" oninput="globalSearch(this.value)" aria-label="Recherche dans toute l'encyclopédie">
       <div id="search-results" class="search-results"></div>
     </div>
+    <div class="home-widgets">
+      <div class="widget" id="w-jour">
+        <div class="widget-head"><span class="widget-title" id="jour-title">Ce jour dans l'histoire</span>
+          <span class="widget-nav"><button onclick="jourShift(-1)" aria-label="Jour précédent">‹</button><button onclick="jourShift(0)" title="Aujourd'hui">●</button><button onclick="jourShift(1)" aria-label="Jour suivant">›</button></span></div>
+        <ul class="jour-list" id="jour-list"></ul>
+      </div>
+      <div class="widget widget-fiche" id="w-fiche"></div>
+    </div>
     <h2 class="home-group">Histoire</h2>
     <div class="categories">
       <div class="cat-card" onclick="showSection('dossiers')">
         <span class="cat-icon">📚</span>
         <h3>Grands dossiers</h3>
-        <p>Les grands sujets racontés en profondeur, chapitre par chapitre : de l'Égypte ancienne à la guerre froide, en passant par Rome, la Révolution, Napoléon et la politique française.</p>
+        <p>Les grands sujets racontés en profondeur, chapitre par chapitre : civilisations, guerres, religions, révolutions, sciences, philosophie, institutions et économie.</p>
         <span class="cat-tag" data-count="dossiersData" data-suffix=" dossier(s)"></span>
       </div>
       <div class="cat-card" onclick="showSection('france')">
@@ -84,6 +100,12 @@
     </div>
     <h2 class="home-group">Chronologies</h2>
     <div class="categories">
+      <div class="cat-card" onclick="showSection('frisezoom')">
+        <span class="cat-icon">🔭</span>
+        <h3>La grande frise</h3>
+        <p>Toute l'histoire de France et du monde sur un axe du temps que l'on zoome, de la préhistoire à aujourd'hui.</p>
+        <span class="cat-tag">Frise interactive</span>
+      </div>
       <div class="cat-card" onclick="showSection('frisefrance')">
         <span class="cat-icon">🏰</span>
         <h3>Frise de France</h3>
@@ -170,6 +192,51 @@
         <h3>Hommes politiques</h3>
         <p>Les grandes figures du pouvoir à travers le monde et les siècles.</p>
         <span class="cat-tag" data-count="politiqueData"></span>
+      </div>
+    </div>
+    <h2 class="home-group">Institutions</h2>
+    <div class="categories">
+      <div class="cat-card" onclick="showSection('etat')">
+        <span class="cat-icon">🏛️</span>
+        <h3>Comment fonctionne l'État</h3>
+        <p>Constitution, président, gouvernement, Parlement, lois, budget, collectivités, fonction publique, élections et droits des citoyens.</p>
+        <span class="cat-tag" data-count="etatData"></span>
+      </div>
+      <div class="cat-card" onclick="showSection('armee')">
+        <span class="cat-icon">🎖️</span>
+        <h3>L'armée française</h3>
+        <p>Son histoire, puis son fonctionnement : grades, unités et effectifs, armes et services, génie, logistique, dissuasion, opérations.</p>
+        <span class="cat-tag" data-count="armeeData"></span>
+      </div>
+      <div class="cat-card" onclick="showSection('justice')">
+        <span class="cat-icon">⚖️</span>
+        <h3>La justice en France</h3>
+        <p>Son histoire, puis son fonctionnement : tribunaux, Cour de cassation et Conseil d'État, codes, métiers, procès pénal et civil.</p>
+        <span class="cat-tag" data-count="justiceData"></span>
+      </div>
+    </div>
+    <h2 class="home-group">Économie</h2>
+    <div class="categories">
+      <div class="cat-card" onclick="showSection('economie')">
+        <span class="cat-icon">📈</span>
+        <h3>Comprendre l'économie</h3>
+        <p>PIB, inflation, BCE, dette, impôts, chômage, Bourse, mondialisation, grands économistes : les notions clés et les chiffres actuels.</p>
+        <span class="cat-tag" data-count="economieData"></span>
+      </div>
+    </div>
+    <h2 class="home-group">Sciences et idées</h2>
+    <div class="categories">
+      <div class="cat-card" onclick="showSection('sciences')">
+        <span class="cat-icon">🔬</span>
+        <h3>Sciences et inventions</h3>
+        <p>Des nombres à l'intelligence artificielle : mathématiques, physique, vivant, Univers, grandes inventions et prix Nobel français.</p>
+        <span class="cat-tag" data-count="sciencesData"></span>
+      </div>
+      <div class="cat-card" onclick="showSection('philosophie')">
+        <span class="cat-icon">🦉</span>
+        <h3>Philosophie</h3>
+        <p>De Socrate à Hannah Arendt : les philosophes, leurs idées clés, les grandes notions et les courants.</p>
+        <span class="cat-tag" data-count="philoData"></span>
       </div>
     </div>
     <h2 class="home-group">Arts & lettres</h2>
@@ -458,6 +525,8 @@
     <div class="section-header">
       <h2>Christianisme</h2>
       <p>Deux mille ans d'histoire de la Chrétienté : ses branches, ses schismes, ses grands papes, ses saints et son calendrier.</p>
+    
+      <button class="dossier-banner sec-dossier" onclick="openDossier('christianisme')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : Le christianisme</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
     </div>
     <div class="figures-filters">
       <button class="fig-filter-btn active" onclick="filterEncGrid('christ-grid','all',this)">Tous</button>
@@ -479,6 +548,8 @@
     <div class="section-header">
       <h2>Islam</h2>
       <p>La deuxième religion du monde : branches, histoire, grandes figures et calendrier.</p>
+    
+      <button class="dossier-banner sec-dossier" onclick="openDossier('islam')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : L'islam</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
     </div>
     <div class="figures-filters">
       <button class="fig-filter-btn active" onclick="filterEncGrid('islam-grid','all',this)">Tous</button>
@@ -498,6 +569,8 @@
     <div class="section-header">
       <h2>Judaïsme</h2>
       <p>La plus ancienne des religions monothéistes : d'Abraham à nos jours, figures et fêtes.</p>
+    
+      <button class="dossier-banner sec-dossier" onclick="openDossier('judaisme')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : Le judaïsme</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
     </div>
     <div class="figures-filters">
       <button class="fig-filter-btn active" onclick="filterEncGrid('jud-grid','all',this)">Tous</button>
@@ -515,7 +588,9 @@
 <section id="bouddhisme">
   <div class="container">
     <button class="back-btn" onclick="showSection('home')">← Accueil</button>
-    <div class="section-header"><h2>Bouddhisme</h2><p>La voie de l'Éveil : branches, histoire, grands maîtres et concepts.</p></div>
+    <div class="section-header"><h2>Bouddhisme</h2><p>La voie de l'Éveil : branches, histoire, grands maîtres et concepts.</p>
+      <button class="dossier-banner sec-dossier" onclick="openDossier('bouddhisme')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : Le bouddhisme</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
+    </div>
     <div class="figures-filters">
       <button class="fig-filter-btn active" onclick="filterEncGrid('boud-grid','all',this)">Tous</button>
       <button class="fig-filter-btn" onclick="filterEncGrid('boud-grid','courants',this)">Branches</button>
@@ -531,7 +606,9 @@
 <section id="hindouisme">
   <div class="container">
     <button class="back-btn" onclick="showSection('home')">← Accueil</button>
-    <div class="section-header"><h2>Hindouisme</h2><p>Dieux, textes sacrés, concepts et grandes fêtes de l'hindouisme.</p></div>
+    <div class="section-header"><h2>Hindouisme</h2><p>Dieux, textes sacrés, concepts et grandes fêtes de l'hindouisme.</p>
+      <button class="dossier-banner sec-dossier" onclick="openDossier('hindouisme')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : L'hindouisme</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
+    </div>
     <div class="figures-filters">
       <button class="fig-filter-btn active" onclick="filterEncGrid('hind-grid','all',this)">Tous</button>
       <button class="fig-filter-btn" onclick="filterEncGrid('hind-grid','courants',this)">Courants</button>
@@ -625,6 +702,8 @@
     <div class="section-header">
       <h2>Présidents de la République</h2>
       <p>Tous les présidents depuis 1848, et en détail ceux de la Ve République avec leurs principales réformes.</p>
+    
+      <button class="dossier-banner sec-dossier" onclick="openDossier('politique-francaise')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : La vie politique française depuis 1914</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
     </div>
     <div class="figures-filters">
       <button class="fig-filter-btn active" onclick="filterEncGrid('presidents-grid','all',this)">Tous</button>
@@ -644,6 +723,8 @@
     <div class="section-header">
       <h2>Partis politiques</h2>
       <p>Naissance et évolution des grandes familles politiques françaises.</p>
+    
+      <button class="dossier-banner sec-dossier" onclick="openDossier('politique-francaise')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : La vie politique française depuis 1914</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
     </div>
     <div class="figures-filters">
       <button class="fig-filter-btn active" onclick="filterEncGrid('partis-grid','all',this)">Tous</button>
@@ -664,6 +745,8 @@
     <div class="art-header">
       <h1 id="art-title"></h1>
       <div class="art-dates" id="art-dates"></div>
+      <button class="fav-btn" id="art-fav" onclick="toggleFav()">☆ Ajouter aux favoris</button>
+      <button class="fav-btn" id="art-audio" onclick="toggleAudio()">🔊 Écouter</button>
     </div>
     <div class="art-layout" id="art-layout">
       <div class="art-main">
@@ -709,6 +792,173 @@
   </div>
 </section>
 
+<!-- =================== L'ARMÉE FRANÇAISE =================== -->
+<section id="armee">
+  <div class="container">
+    <button class="back-btn" onclick="showSection('home')">← Accueil</button>
+    <div class="section-header">
+      <h2>L'armée française</h2>
+      <p>Comment fonctionnent aujourd'hui les armées : commandement, armées, armes et services, grades, unités et effectifs, formation, opérations.</p>
+      <button class="dossier-banner sec-dossier" onclick="openDossier('armee-histoire')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : L'armée française, des Francs à nos jours</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
+    </div>
+    <div class="figures-filters">
+      <button class="fig-filter-btn active" onclick="filterEncGrid('armee-grid','all',this)">Tout</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('armee-grid','organisation',this)">Organisation</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('armee-grid','armees',this)">Les armées</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('armee-grid','armes',this)">Armes et services</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('armee-grid','grades',this)">Grades</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('armee-grid','unites',this)">Unités</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('armee-grid','formation',this)">Formation</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('armee-grid','operations',this)">Opérations</button>
+    </div>
+    <div class="enc-grid" id="armee-grid"></div>
+  </div>
+</section>
+
+<!-- =================== LA JUSTICE EN FRANCE =================== -->
+<section id="justice">
+  <div class="container">
+    <button class="back-btn" onclick="showSection('home')">← Accueil</button>
+    <div class="section-header">
+      <h2>La justice en France</h2>
+      <p>Comment fonctionne la justice aujourd'hui : principes, tribunaux judiciaires et administratifs, juridictions spéciales, métiers, codes et procédures.</p>
+      <button class="dossier-banner sec-dossier" onclick="openDossier('justice-histoire')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : La justice en France, une histoire</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
+    </div>
+    <div class="figures-filters">
+      <button class="fig-filter-btn active" onclick="filterEncGrid('justice-grid','all',this)">Tout</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('justice-grid','principes',this)">Principes</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('justice-grid','judiciaire',this)">Ordre judiciaire</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('justice-grid','administratif',this)">Ordre administratif</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('justice-grid','autres',this)">Autres juridictions</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('justice-grid','metiers',this)">Métiers</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('justice-grid','codes',this)">Codes</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('justice-grid','procedures',this)">Procédures</button>
+    </div>
+    <div class="enc-grid" id="justice-grid"></div>
+  </div>
+</section>
+
+<!-- =================== COMPRENDRE L'ÉCONOMIE =================== -->
+<section id="economie">
+  <div class="container">
+    <button class="back-btn" onclick="showSection('home')">← Accueil</button>
+    <div class="section-header">
+      <h2>Comprendre l'économie</h2>
+      <p>Les notions clés et le fonctionnement de l'économie française et mondiale, avec les chiffres les plus récents.</p>
+      <button class="dossier-banner sec-dossier" onclick="openDossier('economie-histoire')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : Histoire économique du monde et de la France</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
+    </div>
+    <div class="figures-filters">
+      <button class="fig-filter-btn active" onclick="filterEncGrid('economie-grid','all',this)">Tout</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('economie-grid','bases',this)">Les bases</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('economie-grid','monnaie',this)">Monnaie et finance</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('economie-grid','etat',this)">Finances publiques</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('economie-grid','entreprises',this)">Entreprises</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('economie-grid','travail',this)">Travail</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('economie-grid','monde',this)">Monde</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('economie-grid','penseurs',this)">Penseurs</button>
+    </div>
+    <div class="enc-grid" id="economie-grid"></div>
+  </div>
+</section>
+
+<!-- =================== FRISE ZOOMABLE =================== -->
+<section id="frisezoom">
+  <div class="container">
+    <button class="back-btn" onclick="showSection('home')">← Accueil</button>
+    <div class="section-header">
+      <h2>La grande frise</h2>
+      <p>France et monde sur un même axe du temps. Molette ou pincement pour zoomer, glisser pour se déplacer, toucher un élément pour l'ouvrir.</p>
+    </div>
+    <div class="figures-filters" id="fz-presets"></div>
+    <div class="fz-wrap" id="fz-wrap"><svg id="fz-svg"></svg><div class="fz-msg" id="fz-msg"></div></div>
+    <div class="fz-legend"><span><i class="lg-roi"></i>Roi ou personnage</span><span><i class="lg-regime"></i>Régime, empire</span><span><i class="lg-evt"></i>Événement</span><span><i class="lg-rev"></i>Révolution, invention</span><span><i class="lg-cat"></i>Catastrophe</span></div>
+  </div>
+</section>
+
+<!-- =================== MA BIBLIOTHÈQUE =================== -->
+<section id="biblio">
+  <div class="container">
+    <button class="back-btn" onclick="showSection('home')">← Accueil</button>
+    <div class="section-header">
+      <h2>Ma bibliothèque</h2>
+      <p>Vos favoris et vos dernières lectures, enregistrés sur cet appareil.</p>
+    </div>
+    <h3 class="biblio-h">★ Favoris</h3>
+    <div class="biblio-list" id="biblio-fav"></div>
+    <h3 class="biblio-h">🕘 Lu récemment</h3>
+    <div class="biblio-list" id="biblio-read"></div>
+    <p class="biblio-stat" id="biblio-stat"></p>
+  </div>
+</section>
+
+<!-- =================== ÉTAT =================== -->
+<section id="etat">
+  <div class="container">
+    <button class="back-btn" onclick="showSection('home')">← Accueil</button>
+    <div class="section-header">
+      <h2>Comment fonctionne l'État</h2>
+      <p>Constitution, président, gouvernement, Parlement, fabrication des lois, budget, collectivités, administration, droits des citoyens.</p>
+      <button class="dossier-banner sec-dossier" onclick="openDossier('constitutions')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : Les constitutions de la France</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
+    </div>
+    <div class="figures-filters">
+      <button class="fig-filter-btn active" onclick="filterEncGrid('etat-grid','all',this)">Tout</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('etat-grid','principes',this)">Principes</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('etat-grid','executif',this)">Exécutif</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('etat-grid','parlement',this)">Parlement</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('etat-grid','lois',this)">Lois et budget</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('etat-grid','territoires',this)">Territoires</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('etat-grid','administration',this)">Administration</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('etat-grid','citoyens',this)">Citoyens</button>
+    </div>
+    <div class="enc-grid" id="etat-grid"></div>
+  </div>
+</section>
+
+<!-- =================== SCIENCES ET INVENTIONS =================== -->
+<section id="sciences">
+  <div class="container">
+    <button class="back-btn" onclick="showSection('home')">← Accueil</button>
+    <div class="section-header">
+      <h2>Sciences et inventions</h2>
+      <p>Les grandes idées scientifiques expliquées simplement, et les inventions qui ont changé le monde.</p>
+      <button class="dossier-banner sec-dossier" onclick="openDossier('sciences-histoire')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : Une histoire des sciences</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
+    </div>
+    <div class="figures-filters">
+      <button class="fig-filter-btn active" onclick="filterEncGrid('sciences-grid','all',this)">Tout</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('sciences-grid','maths',this)">Mathématiques</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('sciences-grid','physique',this)">Physique</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('sciences-grid','chimie',this)">Chimie</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('sciences-grid','vivant',this)">Vivant et médecine</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('sciences-grid','terre',this)">Terre et Univers</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('sciences-grid','techniques',this)">Techniques</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('sciences-grid','savants',this)">Savants</button>
+    </div>
+    <div class="enc-grid" id="sciences-grid"></div>
+  </div>
+</section>
+
+<!-- =================== PHILOSOPHIE =================== -->
+<section id="philosophie">
+  <div class="container">
+    <button class="back-btn" onclick="showSection('home')">← Accueil</button>
+    <div class="section-header">
+      <h2>Philosophie</h2>
+      <p>Les grands philosophes et leurs idées, expliqués simplement, des présocratiques à aujourd'hui.</p>
+      <button class="dossier-banner sec-dossier" onclick="openDossier('philo-histoire')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le grand dossier : Une histoire de la philosophie</strong><small>L'histoire complète, chapitre par chapitre</small></span><span class="db-arrow">→</span></button>
+    </div>
+    <div class="figures-filters">
+      <button class="fig-filter-btn active" onclick="filterEncGrid('philo-grid','all',this)">Tout</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('philo-grid','antiquite',this)">Antiquité</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('philo-grid','medieval',this)">Moyen Âge</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('philo-grid','moderne',this)">Époque moderne</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('philo-grid','contemporain',this)">Contemporain</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('philo-grid','notions',this)">Notions</button>
+      <button class="fig-filter-btn" onclick="filterEncGrid('philo-grid','courants',this)">Courants</button>
+    </div>
+    <div class="enc-grid" id="philo-grid"></div>
+  </div>
+</section>
+
 <!-- =================== MODAL =================== -->
 <div class="modal-overlay" id="modal" onclick="closeModal(event)">
   <div class="modal">
@@ -722,38 +972,46 @@
 </div>
 
 <!-- Données (un fichier par thème, faciles à enrichir) -->
-<script src="data/francePeriodes.js?v=40"></script>
-<script src="data/friseFrData.js?v=40"></script>
-<script src="data/friseFrPages.js?v=40"></script>
-<script src="data/guerresData.js?v=40"></script>
-<script src="data/relData.js?v=40"></script>
-<script src="data/antiqData.js?v=40"></script>
-<script src="data/figuresData.js?v=40"></script>
-<script src="data/mondePeriodes.js?v=40"></script>
-<script src="data/friseMondeData.js?v=40"></script>
-<script src="data/friseMondePages.js?v=40"></script>
-<script src="data/artData.js?v=40"></script>
-<script src="data/artistesData.js?v=40"></script>
-<script src="data/littData.js?v=40"></script>
-<script src="data/politiqueData.js?v=40"></script>
-<script src="data/evenementsData.js?v=40"></script>
-<script src="data/christData.js?v=40"></script>
-<script src="data/islamData.js?v=40"></script>
-<script src="data/judData.js?v=40"></script>
-<script src="data/boudData.js?v=40"></script>
-<script src="data/hindData.js?v=40"></script>
-<script src="data/figFrData.js?v=40"></script>
-<script src="data/faitsDiversData.js?v=40"></script>
-<script src="data/presidentsData.js?v=40"></script>
-<script src="data/presidentsPages.js?v=40"></script>
-<script src="data/partisData.js?v=40"></script>
-<script src="data/dossiersData.js?v=40"></script>
-<script src="data/quizData.js?v=40"></script>
-<script src="data/geoData.js?v=40"></script>
-<script src="data/geoFranceData.js?v=40"></script>
-<script src="data/geoRegionsData.js?v=40"></script>
+<script src="data/francePeriodes.js?v=45"></script>
+<script src="data/friseFrData.js?v=45"></script>
+<script src="data/friseFrPages.js?v=45"></script>
+<script src="data/guerresData.js?v=45"></script>
+<script src="data/relData.js?v=45"></script>
+<script src="data/antiqData.js?v=45"></script>
+<script src="data/figuresData.js?v=45"></script>
+<script src="data/mondePeriodes.js?v=45"></script>
+<script src="data/friseMondeData.js?v=45"></script>
+<script src="data/friseMondePages.js?v=45"></script>
+<script src="data/artData.js?v=45"></script>
+<script src="data/artistesData.js?v=45"></script>
+<script src="data/littData.js?v=45"></script>
+<script src="data/politiqueData.js?v=45"></script>
+<script src="data/evenementsData.js?v=45"></script>
+<script src="data/christData.js?v=45"></script>
+<script src="data/islamData.js?v=45"></script>
+<script src="data/judData.js?v=45"></script>
+<script src="data/boudData.js?v=45"></script>
+<script src="data/hindData.js?v=45"></script>
+<script src="data/figFrData.js?v=45"></script>
+<script src="data/faitsDiversData.js?v=45"></script>
+<script src="data/presidentsData.js?v=45"></script>
+<script src="data/presidentsPages.js?v=45"></script>
+<script src="data/figFrPages.js?v=45"></script>
+<script src="data/partisData.js?v=45"></script>
+<script src="data/dossiersData.js?v=45"></script>
+<script src="data/quizData.js?v=45"></script>
+<script src="data/armeeData.js?v=45"></script>
+<script src="data/justiceData.js?v=45"></script>
+<script src="data/economieData.js?v=45"></script>
+<script src="data/etatData.js?v=45"></script>
+<script src="data/sciencesData.js?v=45"></script>
+<script src="data/philoData.js?v=45"></script>
+<script src="data/jourData.js?v=45"></script>
+<script src="data/geoData.js?v=45"></script>
+<script src="data/geoFranceData.js?v=45"></script>
+<script src="data/geoRegionsData.js?v=45"></script>
 <!-- Logique de l'application -->
-<script src="js/app.js?v=40"></script>
+<script src="js/app.js?v=45"></script>
 <!-- Enregistrement du service worker (mode hors ligne / installation) -->
 <script>
 if('serviceWorker' in navigator){

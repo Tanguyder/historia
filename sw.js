@@ -1,6 +1,6 @@
 /* Historia — service worker (mode hors ligne + installation)
    Pense a incrementer CACHE_VERSION a chaque mise a jour du contenu. */
-const CACHE_VERSION = 'historia-v40';
+const CACHE_VERSION = 'historia-v45';
 const IMG_CACHE = 'historia-images-v23';
 
 const CORE_ASSETS = [
@@ -27,9 +27,17 @@ const CORE_ASSETS = [
   './data/faitsDiversData.js',
   './data/presidentsData.js',
   './data/presidentsPages.js',
+  './data/figFrPages.js',
   './data/partisData.js',
   './data/dossiersData.js',
   './data/quizData.js',
+  './data/armeeData.js',
+  './data/justiceData.js',
+  './data/economieData.js',
+  './data/etatData.js',
+  './data/sciencesData.js',
+  './data/philoData.js',
+  './data/jourData.js',
   './data/littData.js',
   './data/politiqueData.js',
   './data/evenementsData.js',
@@ -139,8 +147,10 @@ const IMG_ASSETS = [
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
+    // Chaque fichier est mis en cache séparément : un échec isolé (réseau, CDN)
+    // n'empêche plus la nouvelle version de s'installer.
     caches.open(CACHE_VERSION)
-      .then((c) => c.addAll(CORE_ASSETS))
+      .then((c) => Promise.allSettled(CORE_ASSETS.map((u) => c.add(new Request(u, { cache: 'no-cache' })))))
       .then(() => self.skipWaiting())
   );
 });

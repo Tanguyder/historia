@@ -1,6 +1,7 @@
 // ===================== NAVIGATION =====================
 const _built={};
 function showSection(id,fromPop){
+  try{_stopAudio();}catch(_){}
   if(!fromPop)_saveScroll();
   if(id!=='article')_curSection=id;
   document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
@@ -35,8 +36,16 @@ function showSection(id,fromPop){
     else if(id==='frisefrance')buildFrise();
     else if(id==='frisemonde')buildFriseMonde();
     else if(id==='quiz')quizInit();
+    else if(id==='economie')buildEncGrid(typeof economieData!=='undefined'?economieData:null,'economie-grid');
+    else if(id==='frisezoom')buildFriseZoom();
+    else if(id==='etat')buildEncGrid(typeof etatData!=='undefined'?etatData:null,'etat-grid');
+    else if(id==='sciences')buildEncGrid(typeof sciencesData!=='undefined'?sciencesData:null,'sciences-grid');
+    else if(id==='philosophie')buildEncGrid(typeof philoData!=='undefined'?philoData:null,'philo-grid');
+    else if(id==='armee')buildEncGrid(typeof armeeData!=='undefined'?armeeData:null,'armee-grid');
+    else if(id==='justice')buildEncGrid(typeof justiceData!=='undefined'?justiceData:null,'justice-grid');
     else if(id==='dossiers')buildEncGrid(typeof dossiersData!=='undefined'?dossiersData:null,'dossiers-grid');
   }
+  if(id==='biblio')renderBiblio();
   if(!fromPop){try{history.pushState({sec:id},'');}catch(_){}}
 }
 
@@ -82,7 +91,10 @@ function _renderArticle(n){
   let html=a.body||'';
   const dos=_findDossier(a.title);
   if(dos&&html!==dos.detail)html='<button class="dossier-banner" onclick="openDossier(\''+dos.id+'\')"><span class="db-icon">📚</span><span class="db-text"><strong>Lire le dossier : '+dos.nom+'</strong><small>'+dos.role+'</small></span><span class="db-arrow">→</span></button>'+html;
+  _stopAudio();
   body.innerHTML=html;
+  try{expandSigles(body);}catch(_){}
+  markRead(a.title,a.dates);_updFavBtn();
   // Sommaire automatique
   let hs=[...body.querySelectorAll('h3')];if(hs.length<3)hs=[...body.querySelectorAll('h3,h4')];
   const toc=document.getElementById('art-toc');
@@ -398,6 +410,7 @@ function buildEncGrid(data, containerId){
     card.className='enc-card';
     card.dataset.cat=it.cat||'';
     if(it.fr)card.dataset.fr='1';
+    card.dataset.key=_artKey(it.nom);if(_readSet().has(card.dataset.key))card.classList.add('is-read');
     const c=it.color||'#2563eb';
     const imgHtml=it.img?`<img src="${it.img}" alt="${it.nom}" loading="lazy" onerror="this.style.display='none';var e=this.parentNode.querySelector('.enc-emoji');if(e)e.style.display='flex';">`:'';
     const emojiStyle=it.img?' style="display:none"':'';
@@ -664,7 +677,7 @@ function _loadScript(src){
 }
 function loadMapLibs(){
   if(!_mapLibsPromise){
-    const V='?v=40';
+    const V='?v=45';
     _mapLibsPromise=Promise.all([
       typeof d3!=='undefined'?null:_loadScript('https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js'),
       typeof WORLD_TOPO!=='undefined'?null:_loadScript('data/worldTopo.js'+V),
@@ -693,7 +706,7 @@ function _buildSearchIndex(){
   add(g('relData'),'religions','Religions',o=>({t:o.nom,d:o.year,s:o.desc,b:o.detail}));
   add(g('antiqData'),'antiquite','Antiquité',o=>({t:o.nom,d:o.dates,s:o.desc,b:o.detail}));
   add(g('figuresData'),'figures','Grandes Figures',o=>({t:o.nom,d:o.dates,s:o.role,b:o.detail}));
-  const enc=[['artData','art','Art'],['artistesData','art','Artistes'],['faitsDiversData','faitsdivers','Faits divers'],['presidentsData','presidents','Présidents'],['partisData','partis','Partis politiques'],['littData','litterature','Littérature'],['politiqueData','politique','Politique'],['evenementsData','evenements','Grands faits'],
+  const enc=[['artData','art','Art'],['artistesData','art','Artistes'],['faitsDiversData','faitsdivers','Faits divers'],['presidentsData','presidents','Présidents'],['partisData','partis','Partis politiques'],['armeeData','armee','Armée'],['justiceData','justice','Justice'],['economieData','economie','Économie'],['etatData','etat','État'],['sciencesData','sciences','Sciences'],['philoData','philosophie','Philosophie'],['littData','litterature','Littérature'],['politiqueData','politique','Politique'],['evenementsData','evenements','Grands faits'],
     ['christData','christianisme','Christianisme'],['islamData','islam','Islam'],['judData','judaisme','Judaïsme'],['boudData','bouddhisme','Bouddhisme'],
     ['hindData','hindouisme','Hindouisme'],['figFrData','figuresfr','Figures françaises'],['geoData','geographie','Géographie']];
   enc.forEach(([n,sec,lab])=>add(g(n),sec,lab,o=>({t:o.nom,d:o.dates,s:o.role,b:o.detail})));
@@ -750,13 +763,17 @@ function _fillHomeCounts(){
 const SIDEBAR=[
   ['🏠','Accueil',[['home','Accueil']]],
   ['📜','Histoire',[['dossiers','📚 Grands dossiers'],['france','Histoire de France'],['monde','Histoire du Monde'],['antiquite','Antiquité'],['guerres','Guerres & conflits'],['evenements','Grands faits du monde'],['faitsdivers','Faits divers']]],
-  ['⏳','Chronologies',[['frisefrance','Frise de France'],['frisemonde','Frise du Monde']]],
+  ['⏳','Chronologies',[['frisezoom','La grande frise'],['frisefrance','Frise de France'],['frisemonde','Frise du Monde']]],
   ['🕊️','Religions',[['religions','Histoire des religions'],['christianisme','Christianisme'],['islam','Islam'],['judaisme','Judaïsme'],['bouddhisme','Bouddhisme'],['hindouisme','Hindouisme']]],
   ['👤','Personnages',[['figures','Grandes figures'],['figuresfr','Figures françaises']]],
   ['🏛️','Politique',[['presidents','Présidents de la République'],['partis','Partis politiques'],['politique','Hommes politiques']]],
+  ['🏛️','Institutions',[['etat',"Comment fonctionne l'État"],['armee',"L'armée française"],['justice','La justice en France']]],
+  ['📈','Économie',[['economie',"Comprendre l'économie"]]],
+  ['🔬','Sciences et idées',[['sciences','Sciences et inventions'],['philosophie','Philosophie']]],
   ['🎨','Arts & lettres',[['art','Art & artistes'],['litterature','Littérature']]],
   ['🗺️','Géographie',[['geographie','Géographie & carte']]],
-  ['❓','Jouer',[['quiz','Quiz de culture']]]
+  ['❓','Jouer',[['quiz','Quiz de culture']]],
+  ['★','Ma bibliothèque',[['biblio','Favoris et lectures']]]
 ];
 function _sbStore(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(_){return null;}}
 function buildSidebar(){
@@ -781,7 +798,7 @@ function toggleSidebar(force){
 }
 
 // ===================== QUIZ =====================
-const QUIZ_THEMES=[['all','Tous'],['france','Histoire de France'],['monde','Monde'],['antiquite','Antiquité'],['religions','Religions'],['arts','Arts'],['litterature','Littérature'],['politique','Politique'],['geographie','Géographie']];
+const QUIZ_THEMES=[['all','Tous'],['erreurs','🔁 Mes erreurs'],['france','Histoire de France'],['monde','Monde'],['antiquite','Antiquité'],['religions','Religions'],['arts','Arts'],['litterature','Littérature'],['politique','Politique'],['geographie','Géographie'],['economie','Économie'],['etat','État'],['armee','Armée'],['justice','Justice']];
 const QUIZ_LEVELS=[['all','Tous niveaux'],['1','Facile'],['2','Moyen'],['3','Difficile']];
 let _qz={theme:'all',level:'all',list:[],i:0,score:0,answered:false};
 function quizInit(){
@@ -792,11 +809,11 @@ function quizInit(){
   document.getElementById('quiz-best').textContent=n+' questions disponibles avec ces critères'+(best?' · Meilleur score : '+best+' / 10':'');
   document.getElementById('quiz-setup').style.display='';document.getElementById('quiz-play').style.display='none';
 }
-function _quizPool(){return (typeof quizData!=='undefined'?quizData:[]).filter(x=>(_qz.theme==='all'||x.theme===_qz.theme)&&(_qz.level==='all'||String(x.niveau)===_qz.level));}
+function _quizPool(){const err=new Set(_lsGet('quiz-err',[]));return (typeof quizData!=='undefined'?quizData:[]).filter(x=>(_qz.theme==='all'||(_qz.theme==='erreurs'?err.has(x.q):x.theme===_qz.theme))&&(_qz.level==='all'||String(x.niveau)===_qz.level));}
 function quizStart(){
   const pool=_quizPool().slice();
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-  _qz.list=pool.slice(0,10);_qz.i=0;_qz.score=0;
+  _qz.list=pool.slice(0,10).map(x=>{const o=x.choix.map((c,j)=>[c,j]);for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return Object.assign({},x,{choix:o.map(p=>p[0]),r:o.findIndex(p=>p[1]===x.r)});});_qz.i=0;_qz.score=0;
   if(!_qz.list.length)return;
   document.getElementById('quiz-setup').style.display='none';document.getElementById('quiz-play').style.display='';
   _quizShow();
@@ -813,6 +830,7 @@ function _quizShow(){
 function quizAnswer(k){
   if(_qz.answered)return;_qz.answered=true;
   const x=_qz.list[_qz.i],ok=k===x.r;if(ok)_qz.score++;
+  {let er=_lsGet('quiz-err',[]);er=er.filter(q=>q!==x.q);if(!ok)er.unshift(x.q);_lsSet('quiz-err',er.slice(0,300));}
   document.querySelectorAll('.quiz-choice').forEach((b,j)=>{b.disabled=true;if(j===x.r)b.classList.add('good');else if(j===k)b.classList.add('bad');});
   let link='';
   if(x.lien){if(!_searchIndex)_searchIndex=_buildSearchIndex();const i=_searchIndex.findIndex(e=>e.t===x.lien);if(i>=0)link='<button class="quiz-link" onclick="openSearchResult('+i+')">📖 Lire la fiche : '+_esc(x.lien)+'</button>';}
@@ -828,12 +846,212 @@ function quizEnd(){
   document.getElementById('quiz-play').innerHTML='<div class="quiz-card quiz-end"><div class="quiz-score">'+s+' / '+n+'</div><p>'+msg+'</p><button class="quiz-start" onclick="quizStart()">Rejouer</button> <button class="quiz-start alt" onclick="quizInit()">Changer de thème</button></div>';
   window.scrollTo(0,0);
 }
+
+// ===================== LE JOUR DANS L'HISTOIRE =====================
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+let _jourOffset=0;
+function _fmtYear(y){return y<0?(-y)+' av. J.-C.':String(y);}
+function jourShift(d){_jourOffset=d===0?0:_jourOffset+d;renderJour();}
+function renderJour(){
+  const ul=document.getElementById('jour-list');if(!ul||typeof jourData==='undefined')return;
+  const dt=new Date();dt.setDate(dt.getDate()+_jourOffset);
+  const m=dt.getMonth()+1,d=dt.getDate();
+  const items=jourData.filter(x=>x.m===m&&x.d===d).sort((a,b)=>a.y-b.y);
+  document.getElementById('jour-title').textContent=(_jourOffset===0?"Aujourd'hui, ":'')+'le '+(d===1?'1er':d)+' '+MOIS[m-1]+" dans l'histoire";
+  ul.innerHTML=items.map(x=>'<li><span class="jy">'+_fmtYear(x.y)+'</span><span class="jt">'+_esc(x.t)+'</span></li>').join('')||'<li>Aucun événement pour ce jour.</li>';
+}
+
+// ===================== FICHE DU JOUR =====================
+function renderFicheJour(){
+  const box=document.getElementById('w-fiche');if(!box)return;
+  if(!_searchIndex)_searchIndex=_buildSearchIndex();
+  const cands=_searchIndex.map((e,i)=>[e,i]).filter(([e])=>(e.raw||'').length>4000);
+  if(!cands.length){box.style.display='none';return;}
+  const t=new Date();const doy=Math.floor((t-new Date(t.getFullYear(),0,0))/864e5);
+  const [e,i]=cands[((t.getFullYear()*1000+doy)*2654435761>>>0)%cands.length];
+  const ch=(e.raw.match(/class="dossier-chapo">([^<]*)/)||[])[1];
+  const ex=(ch||_strip(e.raw)).trim().slice(0,220).replace(/\s+\S*$/,'')+'…';
+  box.innerHTML='<div class="widget-head"><span class="widget-title">📖 La fiche du jour</span><span class="widget-meta">'+_esc(e.label)+'</span></div><h3 class="fj-title">'+_esc(e.t)+'</h3><p class="fj-ex">'+_esc(ex)+'</p><button class="quiz-start fj-btn" onclick="openSearchResult('+i+')">Lire la fiche →</button>';
+}
+
+// ===================== FAVORIS ET LECTURES =====================
+function _lsGet(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(_){return def;}}
+function _lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}}
+function _artKey(t){return _norm(t).trim();}
+function _readSet(){return new Set(_lsGet('hist-read',[]).map(x=>x.k));}
+function markRead(title,dates){
+  const k=_artKey(title);let r=_lsGet('hist-read',[]);r=r.filter(x=>x.k!==k);r.unshift({k:k,t:title,d:dates||'',at:Date.now()});_lsSet('hist-read',r.slice(0,600));
+  document.querySelectorAll('.enc-card').forEach(c=>{if(c.dataset.key===k)c.classList.add('is-read');});
+}
+function isFav(title){return _lsGet('hist-fav',[]).some(x=>x.k===_artKey(title));}
+function toggleFav(){
+  const t=document.getElementById('art-title').textContent,d=document.getElementById('art-dates').textContent,k=_artKey(t);
+  let f=_lsGet('hist-fav',[]);if(f.some(x=>x.k===k))f=f.filter(x=>x.k!==k);else f.unshift({k:k,t:t,d:d,at:Date.now()});
+  _lsSet('hist-fav',f);_updFavBtn();
+}
+function _updFavBtn(){const b=document.getElementById('art-fav');if(!b)return;const on=isFav(document.getElementById('art-title').textContent);b.textContent=on?'★ Dans mes favoris':'☆ Ajouter aux favoris';b.classList.toggle('on',on);}
+function _openByTitle(t){
+  if(typeof dossiersData!=='undefined'){const d=dossiersData.find(x=>_artKey(x.nom)===_artKey(t));if(d)return openDossier(d.id);}
+  if(!_searchIndex)_searchIndex=_buildSearchIndex();
+  const k=_artKey(t);const i=_searchIndex.findIndex(e=>_artKey(e.t)===k);
+  if(i>=0)openSearchResult(i);
+}
+function renderBiblio(){
+  const f=_lsGet('hist-fav',[]),r=_lsGet('hist-read',[]);
+  const row=x=>'<button class="biblio-item" onclick="_openByTitle(this.dataset.t)" data-t="'+_esc(x.t)+'"><span>'+_esc(x.t)+'</span><small>'+_esc(x.d||'')+'</small></button>';
+  document.getElementById('biblio-fav').innerHTML=f.length?f.map(row).join(''):'<p class="biblio-empty">Aucun favori pour l\'instant. Sur une fiche, touchez « ☆ Ajouter aux favoris ».</p>';
+  document.getElementById('biblio-read').innerHTML=r.length?r.slice(0,40).map(row).join(''):'<p class="biblio-empty">Aucune lecture enregistrée.</p>';
+  if(!_searchIndex)_searchIndex=_buildSearchIndex();
+  const total=new Set(_searchIndex.map(e=>_artKey(e.t))).size;
+  document.getElementById('biblio-stat').textContent=r.length+' fiches lues sur environ '+total+' ('+Math.round(100*r.length/total)+' %).';
+}
+
+// ===================== AFFICHAGE : MODE SOMBRE ET TAILLE DU TEXTE =====================
+function toggleSettings(){document.getElementById('settings-pop').classList.toggle('open');}
+function setDark(v){const on=v===undefined?!document.body.classList.contains('dark'):v;document.body.classList.toggle('dark',on);_lsSet('hist-dark',on);const b=document.getElementById('set-dark');if(b)b.textContent=on?'Désactiver':'Activer';}
+function setFont(step){let f=_lsGet('hist-font',0);f=step===0?0:Math.max(-1,Math.min(3,f+step));_lsSet('hist-font',f);document.documentElement.style.fontSize=(100+f*8)+'%';}
+document.addEventListener('click',e=>{const p=document.getElementById('settings-pop');if(p&&p.classList.contains('open')&&!p.contains(e.target)&&!e.target.closest('.hdr-btn'))p.classList.remove('open');});
+
+// ===================== SIGLES : DÉVELOPPEMENT AUTOMATIQUE =====================
+// Aux deux premières occurrences d'un sigle dans une page, on ajoute son nom complet entre parenthèses
+// (sauf si le nom complet figure déjà dans la page, ou si une parenthèse suit déjà le sigle).
+const SIGLES={"ONU":"Organisation des Nations unies","OTAN":"Organisation du traité de l'Atlantique nord","URSS":"Union des républiques socialistes soviétiques","UE":"Union européenne","CEE":"Communauté économique européenne","CECA":"Communauté européenne du charbon et de l'acier","BCE":"Banque centrale européenne","FMI":"Fonds monétaire international","OMC":"Organisation mondiale du commerce","OCDE":"Organisation de coopération et de développement économiques","PIB":"produit intérieur brut","INSEE":"Institut national de la statistique et des études économiques","Insee":"Institut national de la statistique et des études économiques","TVA":"taxe sur la valeur ajoutée","CSG":"contribution sociale généralisée","SMIC":"salaire minimum interprofessionnel de croissance","Smic":"salaire minimum interprofessionnel de croissance","RSA":"revenu de solidarité active","RMI":"revenu minimum d'insertion","CICE":"crédit d'impôt pour la compétitivité et l'emploi","ISF":"impôt de solidarité sur la fortune","IFI":"impôt sur la fortune immobilière","PACS":"pacte civil de solidarité","CMU":"couverture maladie universelle","QPC":"question prioritaire de constitutionnalité","CSM":"Conseil supérieur de la magistrature","ENM":"École nationale de la magistrature","ENA":"École nationale d'administration","CEDH":"Cour européenne des droits de l'homme","CJUE":"Cour de justice de l'Union européenne","CPI":"Cour pénale internationale","JLD":"juge des libertés et de la détention","JAP":"juge de l'application des peines","JAF":"juge aux affaires familiales","CRPC":"comparution sur reconnaissance préalable de culpabilité","TIG":"travail d'intérêt général","CEMA":"chef d'état-major des armées","DGA":"Direction générale de l'armement","DGSE":"Direction générale de la sécurité extérieure","DRM":"Direction du renseignement militaire","DRSD":"Direction du renseignement et de la sécurité de la défense","COS":"Commandement des opérations spéciales","SNLE":"sous-marin nucléaire lanceur d'engins","LPM":"loi de programmation militaire","OPEX":"opération extérieure","SNU":"service national universel","JDC":"journée défense et citoyenneté","BSPP":"Brigade de sapeurs-pompiers de Paris","SSA":"Service de santé des armées","SCA":"Service du commissariat des armées","PCF":"Parti communiste français","SFIO":"Section française de l'Internationale ouvrière","RPR":"Rassemblement pour la République","UDF":"Union pour la démocratie française","UMP":"Union pour un mouvement populaire","LFI":"La France insoumise","MRP":"Mouvement républicain populaire","CNR":"Conseil national de la Résistance","GPRF":"Gouvernement provisoire de la République française","FFI":"Forces françaises de l'intérieur","OAS":"Organisation armée secrète","FLN":"Front de libération nationale","RDA":"République démocratique allemande","RFA":"République fédérale d'Allemagne","NASA":"agence spatiale américaine","CIA":"agence centrale de renseignement des États-Unis","KGB":"service de renseignement et de police politique de l'URSS","OMS":"Organisation mondiale de la santé","CNRS":"Centre national de la recherche scientifique","SNCF":"Société nationale des chemins de fer français","EDF":"Électricité de France","PME":"petites et moyennes entreprises","TPE":"très petites entreprises","ETI":"entreprises de taille intermédiaire","BIT":"Bureau international du travail","IPC":"indice des prix à la consommation","PPA":"parité de pouvoir d'achat"};
+function expandSigles(root){
+  const full=root.textContent||'';const done={};
+  const keys=Object.keys(SIGLES).filter(k=>full.indexOf(k)>=0&&full.toLowerCase().indexOf(SIGLES[k].toLowerCase())<0);
+  if(!keys.length)return;
+  const re=new RegExp('(^|[^A-Za-zÀ-ÿ0-9])('+keys.join('|')+')(?![A-Za-zÀ-ÿ0-9])','g');
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&n.parentElement.closest('h3,h4,th,td,a,button')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+    const v=n.nodeValue;let changed=false;
+    const out=v.replace(re,(m0,pre,k,off)=>{
+      done[k]=(done[k]||0)+1;if(done[k]>2)return m0;
+      if(/^\s*\(/.test(v.slice(off+m0.length,off+m0.length+3)))return m0;
+      changed=true;return pre+k+' ('+SIGLES[k]+')';});
+    if(changed)n.nodeValue=out;
+  });
+}
+
+// ===================== GRANDE FRISE ZOOMABLE =====================
+const ROM={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};
+function _rom(s){let t=0;for(let i=0;i<s.length;i++){const a=ROM[s[i]],b=ROM[s[i+1]]||0;t+=a<b?-a:a;}return t;}
+function parseYears(str){
+  const s=(str||'').replace(/ /g,' ').replace(/(\d) (\d{3})/g,'$1$2').replace(/aujourd'hui/gi,'2026').replace(/ᵉ/g,'e');
+  const one=(p,isBC)=>{
+    let m=p.match(/années (\d{4})/);if(m)return [+m[1],Math.min(+m[1]+9,2026)];
+    m=p.match(/\b([IVXL]+)e(?:r)?\b/);
+    if(m&&/siècle/.test(s)){const c=_rom(m[1]);return isBC?[-(c*100),-(c-1)*100-1]:[(c-1)*100+1,c*100];}
+    m=p.match(/(\d{1,7})/);if(m){const n=+m[1];return [isBC?-n:n,isBC?-n:n];}
+    return null;};
+  const bcAll=/av\.?\s*J/.test(s);
+  if(/^\s*depuis/.test(s)){const r=one(s,bcAll);return r?[r[0],2026]:null;}
+  const parts=s.split(/\s*[–-]\s+|\s+[–-]\s*/);
+  if(parts.length>=2){
+    const p0=parts[0],p1=parts[parts.length-1];
+    const bc0=/av\./.test(p0)||(bcAll&&!/ap\./.test(p1)&&/av\./.test(p1));
+    const bc1=/av\./.test(p1);
+    const a=one(p0,bc0),b=one(p1,bc1);
+    if(a&&b)return [Math.min(a[0],b[0]),Math.max(a[1],b[1])];
+    return a||b;
+  }
+  return one(s,bcAll);
+}
+let _fzBuilt=false,_fzZoom=null,_fzX=null,_fzSel=null,_fzItems=[];
+const FZ_PRESETS=[['Tout',-3500,2026],['Antiquité',-3500,500],['Moyen Âge',450,1500],['Époque moderne',1450,1800],['XIXe siècle',1789,1914],['XXe et XXIe siècles',1900,2026]];
+function buildFriseZoom(){
+  const msg=document.getElementById('fz-msg');
+  document.getElementById('fz-presets').innerHTML=FZ_PRESETS.map((p,i)=>'<button class="fig-filter-btn'+(i===0?' active':'')+'" onclick="fzGo('+i+',this)">'+p[0]+'</button>').join('');
+  const go=()=>{try{_fzBuild();msg.textContent='';}catch(e){msg.textContent='Frise indisponible : '+e.message;}};
+  if(typeof d3==='undefined'){msg.textContent='Chargement…';_loadScript('https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js').then(go).catch(()=>{msg.textContent='Connexion requise au premier affichage de la frise.';});}
+  else go();
+}
+function _fzBuild(){
+  const items=[];
+  const add=(eras,lane,ctxTitle)=>{if(!eras)return;eras.forEach(e=>(e.items||[]).forEach(it=>{const r=parseYears(it.dates);if(!r)return;items.push({it:it,eras:eras,lane:lane,s:Math.max(r[0],-12000),e:Math.max(r[1],-12000),t:it.titre,k:it.type||'evenement',ctx:ctxTitle});}));};
+  add(typeof friseFr!=='undefined'?friseFr:null,0,'Frise de France');
+  add(typeof friseMonde!=='undefined'?friseMonde:null,1,'Frise du Monde');
+  _fzItems=items;
+  const wrap=document.getElementById('fz-wrap');const W=Math.max(320,wrap.clientWidth||900),H=470;
+  const svg=d3.select('#fz-svg');
+  svg.attr('width',W).attr('height',H).attr('viewBox','0 0 '+W+' '+H);
+  svg.selectAll('*').remove();
+  svg.append('rect').attr('class','fz-bg').attr('width',W).attr('height',H);
+  svg.append('text').attr('class','fz-lane').attr('x',10).attr('y',58).text('FRANCE');
+  svg.append('text').attr('class','fz-lane').attr('x',10).attr('y',268).text('MONDE');
+  svg.append('line').attr('class','fz-sep').attr('x1',0).attr('x2',W).attr('y1',252).attr('y2',252);
+  svg.append('g').attr('class','fz-axis').attr('transform','translate(0,30)');
+  svg.append('g').attr('class','fz-items');
+  _fzX=d3.scaleLinear().domain([-3500,2030]).range([20,W-20]);
+  _fzZoom=d3.zoom().scaleExtent([0.08,400]).translateExtent([[_fzX(-14000),0],[_fzX(2150),H]]).on('zoom',ev=>_fzDraw(ev.transform.rescaleX(_fzX)));
+  _fzSel=svg;svg.call(_fzZoom);
+  _fzDraw(_fzX);_fzBuilt=true;
+}
+function fzGo(i,btn){
+  if(!_fzBuilt)return;
+  document.querySelectorAll('#fz-presets button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');
+  const a=FZ_PRESETS[i][1],b=FZ_PRESETS[i][2];
+  const k=(_fzX(2030)-_fzX(-3500))/(_fzX(b)-_fzX(a));
+  _fzSel.transition().duration(600).call(_fzZoom.transform,d3.zoomIdentity.translate(20-k*_fzX(a)+20*(k-1)/k*0,0).scale(k));
+}
+function _fmtAxis(y){y=Math.round(y);return y<0?(-y)+' av.':String(y);}
+function _fzDraw(x){
+  const W=+_fzSel.attr('width');
+  _fzSel.select('.fz-axis').call(d3.axisTop(x).ticks(Math.max(3,Math.floor(W/110))).tickFormat(_fmtAxis));
+  const rowsY=[[72,100,128,156,184,212,240],[282,310,338,366,394,422,450]];
+  const occ=[[],[]];const out=[];
+  _fzItems.slice().sort((a,b)=>a.s-b.s||(b.e-b.s)-(a.e-a.s)).forEach(d=>{
+    const x0=x(d.s),x1=Math.max(x(d.e),x0+8),lw=Math.min(d.t.length,34)*6.2+14;
+    const end=Math.max(x1,x0+lw);
+    if(end<-50||x0>W+50)return;
+    const lane=occ[d.lane];let row=0;while(row<7&&(lane[row]===undefined?-1e9:lane[row])>x0-4)row++;
+    let lab=true;if(row>=7){row=6;lab=false;}else lane[row]=end;
+    out.push({d:d,x0:x0,x1:x1,y:rowsY[d.lane][row],lab:lab});
+  });
+  const g=_fzSel.select('.fz-items');
+  const sel=g.selectAll('g.fz-it').data(out,o=>o.d.lane+'|'+o.d.t);
+  sel.exit().remove();
+  const en=sel.enter().append('g').attr('class',o=>'fz-it k-'+o.d.k).on('click',(ev,o)=>{ev.stopPropagation();openModal(o.d.it.titre,o.d.it.dates,o.d.it.detail,_ctxEras(o.d.eras,o.d.it,o.d.ctx));});
+  en.append('title').text(o=>o.d.t+' ('+o.d.it.dates+')');
+  en.append('rect').attr('rx',4).attr('height',14);
+  en.append('text');
+  const all=en.merge(sel);
+  all.select('rect').attr('x',o=>o.x0).attr('y',o=>o.y-7).attr('width',o=>Math.max(8,o.x1-o.x0));
+  all.select('text').attr('x',o=>Math.max(o.x0,2)+(o.x1-o.x0>40?5:12)).attr('y',o=>o.y+4).text(o=>o.lab?(o.d.t.length>34?o.d.t.slice(0,33)+'…':o.d.t):'');
+}
+
+
+// ===================== LECTURE AUDIO =====================
+let _speaking=false;
+function toggleAudio(){
+  const b=document.getElementById('art-audio');
+  if(!('speechSynthesis' in window)){if(b)b.textContent='🔇 Lecture non disponible';return;}
+  if(_speaking){speechSynthesis.cancel();_speaking=false;if(b)b.textContent='🔊 Écouter';return;}
+  const txt=document.getElementById('art-title').textContent+'. '+document.getElementById('art-body').innerText;
+  const chunks=txt.replace(/\s+/g,' ').match(/[^.!?]{1,220}[.!?]?/g)||[];
+  const voice=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));
+  _speaking=true;if(b)b.textContent='⏹ Arrêter la lecture';
+  chunks.forEach((c,i)=>{const u=new SpeechSynthesisUtterance(c);u.lang='fr-FR';if(voice)u.voice=voice;u.rate=1;
+    if(i===chunks.length-1)u.onend=()=>{_speaking=false;if(b)b.textContent='🔊 Écouter';};speechSynthesis.speak(u);});
+}
+function _stopAudio(){if(_speaking&&'speechSynthesis' in window){speechSynthesis.cancel();_speaking=false;}const b=document.getElementById('art-audio');if(b)b.textContent='🔊 Écouter';}
+// Forcer la mise à jour : supprime les copies locales et recharge depuis GitHub
+async function forceUpdate(){
+  try{
+    if('serviceWorker' in navigator){const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.unregister()));}
+    if(window.caches){const ks=await caches.keys();await Promise.all(ks.filter(k=>k.indexOf('images')<0).map(k=>caches.delete(k)));}
+  }catch(_){}
+  location.reload();
+}
 // Numéro de version affiché sur l'accueil (à changer à chaque mise à jour, comme CACHE_VERSION dans sw.js)
-const APP_VERSION='40',APP_DATE='25 octobre 2026';
+const APP_VERSION='45',APP_DATE='30 novembre 2026';
 // ===================== INIT =====================
 _built['home']=true;
 try{history.replaceState({sec:'home'},'');}catch(_){}
 _fillHomeCounts();
 buildSidebar();
+try{renderJour();renderFicheJour();}catch(_){}
+if(_lsGet('hist-dark',false))setDark(true);
+if(_lsGet('hist-font',0))document.documentElement.style.fontSize=(100+_lsGet('hist-font',0)*8)+'%';
 if(window.innerWidth>=1100&&_sbStore('sb-pinned')!=='0')document.body.classList.add('sb-open');
-(function(){const v=document.getElementById('app-version');if(v)v.textContent='Version '+APP_VERSION+' · '+APP_DATE;const f=document.getElementById('sb-version');if(f)f.textContent='Historia · version '+APP_VERSION;})();
+(function(){const v=document.getElementById('app-version');if(v){v.textContent='Version '+APP_VERSION+' · '+APP_DATE+' · forcer la mise à jour ↻';v.title='Toucher pour forcer le chargement de la dernière version';v.onclick=forceUpdate;}const f=document.getElementById('sb-version');if(f)f.textContent='Historia · version '+APP_VERSION;})();
